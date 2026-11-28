@@ -1,6 +1,6 @@
-# Agent Engineering — Research & Publishing Contract V1.0 (Candidate)
+# Agent Engineering Research and Publishing Contract V1.0
 
-Independent fourth first-level collection within VELNAR Research. Shares the existing Content Validation → Publication Promoter → Safe Pages Deploy → exact-SHA live verification infrastructure. No second deployment system.
+Agent Engineering is the fourth production collection in VELNAR Research. Candidate Signal, Publication Promoter, Content Validation, Safe Pages Deploy and Research Health Audit use the existing repository workflows.
 
 ## Editorial purpose
 
@@ -8,26 +8,39 @@ Production engineering of reliable AI Agents: architecture, state and workflow, 
 
 ## Grading
 
-S: major verified architecture/reliability insight with actionable engineering impact; A: substantial evidence-backed implementation lesson; B: useful but narrower technical finding. Evidence maturity (HYPOTHESIS / EXPERIMENTAL / PRODUCTION_VALIDATED) is separate from editorial grade. No publication quota.
+| Grade | Editorial standard | Minimum quality score | Minimum evidence score |
+| --- | --- | ---: | ---: |
+| S | Major verified architecture or reliability insight with actionable engineering impact | 85 | 20 |
+| A | Substantial evidence-backed implementation lesson | 70 | 15 |
+| B | Useful, narrower technical finding | 55 | 10 |
+
+Grade S also requires a mechanism score of at least 16. `evidence_maturity` is separate from editorial grade. Only `EXPERIMENTAL` and `PRODUCTION_VALIDATED` are eligible for publication. Use the six production topic IDs `architecture`, `memory-context`, `knowledge-data`, `evaluation-reliability`, `development`, and `infrastructure`. Publication has no quota.
 
 ## Canonical storage
 
-- `engineering-index.json` manifest
-- `engineering-index-segments/segment-NNNN.json` immutable sealed segments
-- `engineering-items/<id>.json` canonical body
-- `agent-engineering.html` listing
-- `engineering-article.html?id=<id>` article
+- `engineering-index.json` is the manifest. It has `schema_version: "1.0"`, `collection: "agent_engineering"`, `storage: "segmented_index"`, `item_count`, `updated_at`, and ordered `segments` descriptors.
+- Each descriptor has a unique four-digit `id`, the matching `engineering-index-segments/segment-NNNN.json` path, a `count` matching the segment's item count, and a boolean `sealed`. Every descriptor before the last is sealed. Sealed segments are immutable. The active segment is append-only. Each V1 segment contains its string `segment` ID and `items`. The manifest total equals the number of indexed articles.
+- A segment item records `id`, `title`, `date`, `grade` and `topic`. IDs are unique across all segments. Each has a corresponding `engineering-items/<id>.json` with matching metadata, `article_text`, `sources`, `evidence_maturity`, and `quality_score`. The article ID is a filename-safe string of up to 100 ASCII letters, digits, underscores or hyphens.
+- Readers use `agent-engineering.html` for the listing and `engineering-article.html?id=<id>` for articles.
 
-All articles must include engineering problem, mechanism, failure modes, evidence versus inference, tradeoffs, verification approach, and applicability limits. An LLM output alone is not engineering proof. Never expose private customer data or credentials.
+Write the Canonical body in Markdown with populated sections. Cover the engineering problem, mechanism, failure modes, evidence versus inference, tradeoffs, verification approach, and applicability limits. Cite sources. An LLM output alone does not establish engineering evidence. Keep private customer data and credentials out of articles.
 
 ## Publishing invariants
 
-Each candidate may modify canonical content of only one collection; runtime and canonical content must not mix in the same release. Existing items and sealed segments must be immutable; active segments append-only. Candidate branch `engineering/publish-*` must be explicitly supported by existing Promoter before publication. Deploy only validated exact SHA. Failed checks do not advance live content.
+Create one atomic commit on the current `main` SHA with the article, touched active or new segment, and manifest. Create `engineering/publish-<suffix>` at that commit. Use an ASCII letter or digit first and letters, digits or hyphens thereafter. Candidate Signal runs on branch creation. The trusted Promoter binds the candidate SHA, checks its parent and Engineering-only file scope, runs the content, history, scope, runtime and lock gates, and advances main only with the expected parent. Preserve existing articles and sealed segments. Reconcile a stale candidate against current main before retrying, preserving the frozen content and its evidence.
 
-## Integration blockers
+After promotion, the exact main commit passes Content Validation. Safe Pages Deploy verifies that release against the source validation, checks latest main, deploys, and runs the live checks. Record `LIVE_VERIFIED` only when the expected SHA matches the healthy, validated Pages Release Status and the live manifest, every referenced segment and every indexed article pass structure validation and match the same commit's Git bytes. Save the deploy and verification evidence. A branch, main commit, successful HTTP status, or workflow result alone does not establish this.
 
-This feature branch adds frontend and initial canonical validator, but DOES NOT YET alter existing shared validation, Promoter, Service Worker, Pages release verification or global navigation. The branch must not be merged until these are implemented and tested.
+Research Health Audit checks the explicit deployment SHA when supplied. For scheduled or manual audits without a SHA, the audit uses successful main deployment evidence from GitHub's `github-pages` environment. It records the checked-out Canonical snapshot, expected and observed SHA, manifest and segment counts, latest article, and file-level discrepancies. A missing independent SHA or unavailable access is `UNKNOWN`. A missing required file, malformed data, mismatched content or mismatched SHA is `FAILED`. An empty archive has `NOT_APPLICABLE` article checks.
 
+## Research preflight
 
-## Research presentation
-Use concrete input/output examples and mechanism diagrams when they materially aid comprehension. Separate hypothetical examples from observed evidence. Optional `explanation` contains `figures` (title, caption, after heading, steps with label/detail/optional warn) and `examples` (title, text, after heading). Render as text-only DOM/SVG, no external scripts. Historical canonical body remains immutable; explanatory supplements must be explicitly distinguished from original evidence.
+1. Resolve the repository's current main SHA through GitHub and read Canonical files at that ref. For the GitHub connector, use the repository name, repository-relative path and explicit ref. A GitHub API file request uses `GET /repos/{owner}/{repo}/contents/{path}?ref={sha}`.
+2. Use HTTPS against the Pages site for the deployed Release Status and live collection resources. Build relative paths under the Pages project URL, including the repository path. For deployment identity use the recorded exact SHA or GitHub deployment evidence and compare it with the Pages response. The GitHub file reader is for repository files and does not verify Pages.
+3. Record the tool, URL or repository path, ref, and status on failure. A 404 is evidence about the exact request. Recheck the host, ref, path, case, and repository access before calling a file missing. A tool URL rejection, denied permission, or unavailable HTTP request leaves verification `UNKNOWN`. Restore credentialed GitHub read access or a Pages-capable HTTPS reader in that execution environment before retrying. Preserve the frozen candidate, if any, while resolving the block.
+
+The November 27 scheduled research run reported a tool URL rejection for the public Pages Release Status, Engineering manifest and listing. Direct HTTPS requests to the same resources succeeded in a separate environment. The scheduled task needs a Pages-capable HTTPS reader to verify those resources. The exact request behind the earlier GitHub file 404 is unavailable, and that earlier cause remains `UNKNOWN`.
+
+## Explanation figures and examples
+
+Optional `explanation` can contain `figures`, `examples`, or both. Each supplied array is nonempty. A figure has `title`, `caption`, `after`, and one to twelve `steps`. Each step has a nonempty `label` and `detail`, and may have a boolean `warn`. An example has `title`, `text`, and `after`. Set each `after` to the exact text of an H2 or H3 in `article_text`. The renderer uses text-only DOM and SVG. Label hypothetical examples separately from observed evidence. AE-001 predates Canonical `explanation` and has existing renderer-provided supplements. AE-002 stores its figures and example in the article JSON.
