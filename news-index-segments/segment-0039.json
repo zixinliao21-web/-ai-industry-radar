@@ -135,6 +135,25 @@
       ],
       "deck": "Tribe AI披露1亿美元年化收入、3.8倍同比增长及约80%前线工程师占比，显示企业愿意为生产部署持续付费；但公司自报收入与盈利缺少独立审计，人员扩张尚不能证明FDE交付已经产品化。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-11-29-A1",
+      "date": "2026-11-29",
+      "grade": "A",
+      "title": "FDE 开始按标准交付周期出售：固定价格不等于承包生产结果",
+      "themes": [
+        "FDE",
+        "Enterprise AI Deployment",
+        "FDE Productization",
+        "AWS",
+        "Service Economics",
+        "Enterprise Context",
+        "Production Governance",
+        "Workflow Ownership",
+        "Unit Economics"
+      ],
+      "deck": "AWS 11月17日宣布 FDE 扩展至15个国家，按45天固定价格周期采购；官方服务说明与预览条款同时揭示，客户仍承担部署就绪、生产运营及维护责任。新增A级信号是云平台正尝试将嵌入式工程交付标准化，而非已经验证成果计费、规模经济或全面外包生产责任。",
+      "body_format": "article_text"
     }
   ]
 }
