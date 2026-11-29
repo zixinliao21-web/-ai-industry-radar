@@ -80,6 +80,35 @@
         "type": "free"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-027",
+      "added_date": "2026-11-29",
+      "title": "Working with AI",
+      "author": [
+        "Nathan Wilmers",
+        "Maxim Massenkoff",
+        "Peter McCrory"
+      ],
+      "publication": "Anthropic",
+      "institution": "The Anthropic Institute",
+      "source_type": "research_report",
+      "source_url": "https://www.anthropic.com/research/working-with-ai",
+      "original_publish_date": "2026-11-23",
+      "estimated_reading_time": "约 30–45 分钟（精读估计）",
+      "topic": "AI 与组织管理",
+      "themes": [
+        "Enterprise AI",
+        "AI-native organization",
+        "Workflow",
+        "组织能力",
+        "人才培养",
+        "创业战略"
+      ],
+      "access": {
+        "type": "free"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
