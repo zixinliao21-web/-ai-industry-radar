@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  deployments: read
 
 concurrency:
   group: velnar-research-health
@@ -44,6 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || 'main' }}
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -69,6 +71,8 @@ jobs:
       - name: Check live production
         env:
           DEPLOYED_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha || (github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '') }}
+          ENGINEERING_DEPLOYMENT_TOKEN: ${{ github.token }}
+          ENGINEERING_HEALTH_REPORT: engineering-health.json
         shell: bash
         run: |
           if [ -n "$DEPLOYED_SHA" ]; then
@@ -82,4 +86,20 @@ jobs:
         with:
           name: velnar-research-health
           path: health-audit.json
+          retention-days: 14
+
+      - name: Collect Agent Engineering evidence after an earlier audit failure
+        if: ${{ failure() && hashFiles('engineering-health.json') == '' }}
+        env:
+          DEPLOYED_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha || (github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '') }}
+          ENGINEERING_DEPLOYMENT_TOKEN: ${{ github.token }}
+          ENGINEERING_HEALTH_REPORT: engineering-health.json
+        run: node scripts/check-engineering-live.js
+
+      - name: Upload Agent Engineering health report
+        if: ${{ !cancelled() && hashFiles('engineering-health.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-engineering-health
+          path: engineering-health.json
           retention-days: 14
