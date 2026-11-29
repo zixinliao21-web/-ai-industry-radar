@@ -19,3 +19,11 @@ Use one outcome per planned window:
 | `MISSING` | No verifiable result by the cutoff. A task marked completed without a receipt does not establish a published result. |
 
 For the first trial, record these fields alongside the existing workflow runs. Add automated window checks only after proving that the scheduled research task can hand off a genuine article through the existing path.
+
+## GitHub connector preflight
+
+Use the tool's own parameter names. In the current connector, `fetch_commit` takes `repo_full_name` and `commit_sha`; pass `main` as the ref to resolve the current commit. `fetch_file` takes `repository_full_name`, `path`, and `ref`. Read `news-index.json` and then its active segment using the resolved SHA for both file requests. Record the SHA, article count, and actual segment count.
+
+If `fetch_file` rejects a request because `repository_full_name` is missing, correct the parameter and retry once. Record the original error, tool and path if the retry fails. A request rejected by parameter validation does not establish a GitHub permission or availability problem.
+
+For the first scheduled run, record the run time and the last completed step: repository read, primary-source verification and deduplication, frozen Canonical article with ID, or candidate branch with exact SHA. A manual chat diagnostic validates only its own execution context. Report no qualified signal only after research and deduplication have actually finished. Keep the frozen article if GitHub rejects the candidate handoff.
