@@ -109,6 +109,32 @@
         "type": "free"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-028",
+      "added_date": "2026-12-03",
+      "title": "Research acceleration: The jagged frontier",
+      "author": [
+        "OpenAI"
+      ],
+      "publication": "OpenAI",
+      "institution": "OpenAI",
+      "source_type": "research_report",
+      "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "original_publish_date": "2026-11-18",
+      "estimated_reading_time": "约 20–30 分钟（精读估计）",
+      "topic": "AI 与组织管理",
+      "themes": [
+        "Agent",
+        "R&D",
+        "研发组织",
+        "并行执行",
+        "验收与证据"
+      ],
+      "access": {
+        "type": "free"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
