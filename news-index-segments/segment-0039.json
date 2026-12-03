@@ -154,6 +154,26 @@
       ],
       "deck": "AWS 11月17日宣布 FDE 扩展至15个国家，按45天固定价格周期采购；官方服务说明与预览条款同时揭示，客户仍承担部署就绪、生产运营及维护责任。新增A级信号是云平台正尝试将嵌入式工程交付标准化，而非已经验证成果计费、规模经济或全面外包生产责任。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-03-A1",
+      "date": "2026-12-03",
+      "grade": "A",
+      "title": "AI 交付商开始替换自己的工时收入：AI Pods 增长不等于集团规模经济已经成立",
+      "themes": [
+        "Enterprise AI",
+        "FDE Productization",
+        "Globant",
+        "Service Economics",
+        "Outcome-based Pricing",
+        "Consumption-based Pricing",
+        "Enterprise Deployment",
+        "Workflow Ownership",
+        "AI-native Company",
+        "Unit Economics"
+      ],
+      "deck": "Globant 11月19日披露，AI Pods 年化收入运行率从6月底的5280万美元升至9月底的1.066亿美元；管理层称 Glob.AI 毛利率比传统交付高约10个百分点，部分既有客户正在迁移。但集团季度收入同比下降1%，IFRS毛利率从34.8%降至34.1%。新增A级信号是成熟工程服务商开始以结果及用量计费替换存量工时业务，而非已证实企业整体规模经济或完全自主交付。",
+      "body_format": "article_text"
     }
   ]
 }
