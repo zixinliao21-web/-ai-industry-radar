@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-03-agent-inventory-atomic-reservation",
+  "title": "库存查对了，为什么 Agent 还是会超卖？把预留写成数据库可拒绝的事务",
+  "date": "2026-12-03",
+  "grade": "A",
+  "topic": "architecture",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 76,
+    "impact": 21,
+    "evidence": 17,
+    "mechanism": 17,
+    "applicability": 13,
+    "tradeoffs": 7,
+    "novelty": 1
+  },
+  "sources": [
+    {
+      "title": "PostgreSQL 18 — Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+    },
+    {
+      "title": "PostgreSQL 18 — Explicit Locking",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html"
+    },
+    {
+      "title": "PostgreSQL 18 — Constraints",
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html"
+    }
+  ],
+  "article_text": "# 库存查对了，为什么 Agent 还是会超卖？把预留写成数据库可拒绝的事务\n\n## 核心判断\n\n“确认时再查一次库存”只能减少陈旧读，不能消除两笔订单同时争用最后一批货。Agent 可以理解用户想预留什么，也可以展示查询结果；只有库存写入服务成功提交事务，才有权说库存已经预留。此前的文章讨论了运行恢复和结果评估；这次把问题推进到一个更窄的边界：两个都正确理解了意图的执行者，谁能获得最后一批货？\n\n## 工程问题：两次查对，不等于两次都能成交\n\n假设同一仓库同一 SKU 有 100 件可预留，两张订单各要 70 件。一笔由 Agent 提交，一笔由工作人员录入。如果双方都先读 100，再各自把计算好的余额 30 写回，看起来库存没有变负，但账本可能已经发出了总计 140 件的预留凭据。再加一次查库存，如果两个查询仍然发生在第一次提交之前，结果并不会变。这个例子是简化演算，不是客户事故。\n\n## 一手证据：更新条件可以在提交竞争中重新裁决\n\nPostgreSQL 18 的事务隔离文档说明，在默认的 Read Committed 下，普通查询只看到语句开始时的已提交快照。更新同一行时，如果目标行已被其他事务更新，后到的更新会等待；先到者提交后，后到者会对新行版本重新判断自己的更新条件。[1] 行锁约束的是对同一行的冲突更新，不会让普通读取变成对将来库存的承诺。[2]\n\n把“余额大于等于申请量”写进扣减语句本身，而不是在应用层读出余额后写回。这段 SQL 只示意单仓单 SKU、已有库存行且数量已校验为正整数的情况。字段代表扣除现有预留之后仍可分配的数量。\n\n```sql\nUPDATE stock_balance\n   SET available_to_reserve = available_to_reserve - :quantity\n WHERE warehouse_id = :warehouse_id\n   AND sku_id = :sku_id\n   AND available_to_reserve >= :quantity\nRETURNING available_to_reserve;\n```\n\n第一笔提交后，第二笔会按新余额 30 判断，更新零行。第一笔回滚，则等待者仍可成功。零行表示没有发生预期扣减，不能一概翻译为缺货：键不存在、记录不再符合范围等情况还要由服务识别。返回一行也不等于已向用户承诺，因为后续事务仍可能回滚。\n\n## 架构选择：扣量和凭据一起落账\n\n把扣减、预留账本和相应业务状态放进同一个短事务。用唯一的操作 ID 约束重复提交，同时把它与原订单行、版本和数量绑定。同 ID 同参数且之前已提交，返回原凭据，不再次扣量；同 ID 改参数，拒绝沿用。提交后响应若丢失，客户端应先用操作 ID 对账。在拿到证据前，只能回答“尚未确认”，不能让模型猜是成功还是失败。\n\n数据库可用 NOT NULL、CHECK 和唯一约束提供补充保护，但 PostgreSQL 文档也明确限制普通 CHECK 对其他行数据的使用。[3] 仅检查单行余额非负，不能发现预留账本已发出 140 件凭据。因此验收时至少要看两个不变量：可用余额不为负；已确认预留的总量与余额及有效的库存变动能对账。员工录单、批处理和 Agent 必须执行相同的写入纪律，否则别的入口仍然可以破坏约束。\n\n## 权衡与边界\n\n单行更新适用于明确归属一条库存记录的规则。若订单跨多个 SKU 且要求全有或全无，就要把相关更新一起提交或回滚，并考虑稳定的取锁顺序和完整事务重试。[1][2] 若外部 ERP 拥有库存写入权，只锁本地表不能保护对方的数据。把外部回执和本地暂存分开，先界定谁能够出具有效凭据，再决定超时后的对账方式。不要持锁等待人工确认、LLM 推理或跨服务 RPC。是否拆单或承诺延期属于业务决策，数据库只负责不让违规状态正式落账。\n\n## 验收：直接读库存和凭据\n\n用两条独立数据库连接，强制第二笔在第一笔未提交时发起同样的 70 件申请。分别测试第一笔提交和回滚。提交场景应至多产生一条有效凭据，余量为 30；回滚场景中等待者仍可成功。再测同一操作 ID 重放、同 ID 改数量，以及提交后丢失响应。断言不仅检查余额和凭据，还要看 Agent 文本是否把“结果未确认”错说成“失败，可以重新下单”。这是可复核的验收设计，不是已有项目的性能数据或生产保证。\n\n## 结论与证据边界\n\n一手来源证明的是 PostgreSQL 的隔离、行锁与约束语义。本文关于库存工具的事务设计及测试矩阵是基于这些机制的工程推论，并未声称在特定生产业务中完成验证。可以迁移的原则是：预览说明刚才看到了什么，已提交的凭据才说明实际抢到了什么。\n\n## 来源\n\n1. [PostgreSQL 18：Transaction Isolation](https://www.postgresql.org/docs/18/transaction-iso.html)\n2. [PostgreSQL 18：Explicit Locking](https://www.postgresql.org/docs/18/explicit-locking.html)\n3. [PostgreSQL 18：Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)"
+}
