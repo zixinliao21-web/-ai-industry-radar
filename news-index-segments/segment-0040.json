@@ -1,0 +1,22 @@
+{
+  "schema_version": "3.0",
+  "segment": "0040",
+  "items": [
+    {
+      "id": "2026-12-04-A1",
+      "date": "2026-12-04",
+      "grade": "A",
+      "title": "C3 AI 把企业应用按积分卖，为什么反而撤回了全年指引？",
+      "themes": [
+        "Enterprise AI",
+        "C3 AI",
+        "Consumption-based Pricing",
+        "Application Builder",
+        "Unit Economics",
+        "Enterprise Deployment"
+      ],
+      "deck": "C3 AI 把企业应用构建器变成销售入口，每月 1,000 美元起，却因转型降低短期可预测性而撤回全年收入指引。新信号不是按量计费第一次出现，而是试点与生产用量间的落差开始影响财务可见性。",
+      "body_format": "article_text"
+    }
+  ]
+}
