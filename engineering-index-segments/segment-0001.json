@@ -29,6 +29,13 @@
       "date": "2026-12-03",
       "grade": "A",
       "topic": "architecture"
+    },
+    {
+      "id": "2026-12-04-agent-structured-output-abstention",
+      "title": "模型输出了合法 JSON，为什么 Agent 还不能执行？给“不知道”留一条分支",
+      "date": "2026-12-04",
+      "grade": "B",
+      "topic": "architecture"
     }
   ]
 }
