@@ -172,6 +172,7 @@
     }
     function save(){
       if(!moved)return;
+      if(measure()<.04)return;
       try{localStorage.setItem(progressKey,JSON.stringify({id,progress:measure()}));}catch{}
     }
     window.addEventListener('scroll',()=>{moved=true;if(!frame)frame=requestAnimationFrame(update);clearTimeout(timer);timer=setTimeout(save,160);},{passive:true});
