@@ -15,6 +15,7 @@ const industry = readJson('news-index.json');
 const consumer = readJson('consumer-radar.json');
 const deep = readJson('deep-read-index.json');
 const engineering = readJson('engineering-index.json');
+const business = readJson('business-judgment.json');
 const commit = arg('--commit') || process.env.RELEASE_SHA || process.env.GITHUB_SHA || null;
 
 const status = {
@@ -45,6 +46,11 @@ const status = {
       item_count: Number(engineering.item_count || 0),
       storage: engineering.storage || null,
       segment_count: Array.isArray(engineering.segments) ? engineering.segments.length : 0
+    },
+    business_judgment: {
+      status: 'healthy',
+      last_update: business.updated_at,
+      item_count: business.items.length
     },
     deep_read: {
       status: 'healthy',

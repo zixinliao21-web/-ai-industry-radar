@@ -8,12 +8,14 @@ function git(...args) {
 }
 function collection(branch) {
   if (/^radar\/publish-[A-Za-z0-9][A-Za-z0-9-]*$/.test(branch)) return 'industry';
+  if (/^business\/publish-[A-Za-z0-9][A-Za-z0-9-]*$/.test(branch)) return 'business_judgment';
   if (/^consumer\/publish-[A-Za-z0-9][A-Za-z0-9-]*$/.test(branch)) return 'consumer';
   if (/^deep-read\/publish-[A-Za-z0-9][A-Za-z0-9-]*$/.test(branch)) return 'deep_read';
   if (/^engineering\/publish-[A-Za-z0-9][A-Za-z0-9-]*$/.test(branch)) return 'agent_engineering';
   throw new Error('Branch is not an allowed publication branch');
 }
 function allowed(file, kind) {
+  if (kind === 'business_judgment') return file === 'business-judgment.json';
   if (kind === 'consumer') return file === 'consumer-radar.json';
   if (kind === 'agent_engineering') return file === 'engineering-index.json' || /^engineering-index-segments\/segment-[0-9]{4}\.json$/.test(file) || /^engineering-items\/[A-Za-z0-9][A-Za-z0-9_-]*\.json$/.test(file);
   const prefix = kind === 'industry' ? 'news' : 'deep-read';
@@ -37,6 +39,12 @@ function checkCandidate(branch, base, candidate) {
     count++;
   }
   if (!count) throw new Error('Empty publication candidate');
+  if (kind === 'business_judgment') {
+    const old=JSON.parse(git('show', base + ':business-judgment.json'));
+    const next=JSON.parse(git('show', candidate + ':business-judgment.json'));
+    if (!Array.isArray(old.items) || !Array.isArray(next.items) || next.items.length !== old.items.length + 1)
+      throw new Error('Business Judgment candidate must append exactly one article');
+  }
   return kind;
 }
 function node(script, ...args) {

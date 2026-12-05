@@ -7,13 +7,13 @@ const root = path.resolve(__dirname, '..');
 const fail = [];
 
 const htmlFiles = [
-  'index.html','article.html','consumer-radar.html','consumer-article.html','deep-read.html','deep-read-article.html','agent-engineering.html','engineering-article.html'
+  'index.html','article.html','consumer-radar.html','consumer-article.html','deep-read.html','deep-read-article.html','agent-engineering.html','engineering-article.html','business-judgment.html','business-article.html'
 ];
 const jsFiles = [
   'assets/radar-runtime.js','assets/state-sync.js','assets/continue-reading.js',
   'assets/article-reader.js','assets/article-completion.js',
   'assets/research-discussion-bridge.js','assets/collection-discussion-bridge.js',
-  'assets/share-export-fix.js','assets/engineering.js','service-worker.js'
+  'assets/share-export-fix.js','assets/engineering.js','assets/business-judgment.js','service-worker.js'
 ];
 
 function read(file) {
@@ -52,7 +52,9 @@ const requiredRefs = {
   'consumer-article.html':['assets/radar-runtime.js','assets/state-sync.js','assets/article-reader.js','assets/article-completion.js'],
   'deep-read-article.html':['assets/radar-runtime.js','assets/state-sync.js','assets/article-reader.js','assets/article-completion.js'],
   'agent-engineering.html':['assets/engineering.js','assets/engineering.css'],
-  'engineering-article.html':['assets/engineering.js','assets/engineering.css']
+  'engineering-article.html':['assets/engineering.js','assets/engineering.css'],
+  'business-judgment.html':['assets/radar-runtime.js','assets/business-judgment.js','assets/business-judgment.css'],
+  'business-article.html':['assets/radar-runtime.js','assets/business-judgment.js','assets/business-judgment.css']
 };
 for (const [file, refs] of Object.entries(requiredRefs)) {
   const html = read(file);
@@ -60,11 +62,14 @@ for (const [file, refs] of Object.entries(requiredRefs)) {
 }
 
 if (!read('assets/radar-runtime.js').includes("href:'./agent-engineering.html'")) fail.push('collection picker missing Agent Engineering');
+if (!read('assets/radar-runtime.js').includes("href:'./business-judgment.html'")) fail.push('collection picker missing Business Judgment');
+if (!read('business-judgment.html').includes('id="business-directory"')) fail.push('Business Judgment archive missing its entry point');
+if (!read('business-article.html').includes('id="business-reader"')) fail.push('Business Judgment article missing its entry point');
 const sw = read('service-worker.js');
-for (const route of ['article.html','consumer-radar.html','consumer-article.html','deep-read.html','deep-read-article.html','agent-engineering.html','engineering-article.html']) {
+for (const route of ['article.html','consumer-radar.html','consumer-article.html','deep-read.html','deep-read-article.html','agent-engineering.html','engineering-article.html','business-judgment.html','business-article.html']) {
   if (!sw.includes(route)) fail.push(`service-worker.js: missing route/fallback reference ${route}`);
 }
-for (const store of ['news-index.json','consumer-radar.json','deep-read-index.json','news-index-segments','deep-read-index-segments','deep-read-items','engineering-index-segments','engineering-items']) {
+for (const store of ['news-index.json','consumer-radar.json','deep-read-index.json','news-index-segments','deep-read-index-segments','deep-read-items','engineering-index-segments','engineering-items','business-judgment.json']) {
   if (!sw.includes(store)) fail.push(`service-worker.js: missing network-first content reference ${store}`);
 }
 
