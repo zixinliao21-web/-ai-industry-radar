@@ -17,6 +17,22 @@
       ],
       "deck": "C3 AI 把企业应用构建器变成销售入口，每月 1,000 美元起，却因转型降低短期可预测性而撤回全年收入指引。新信号不是按量计费第一次出现，而是试点与生产用量间的落差开始影响财务可见性。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-05-A1",
+      "date": "2026-12-05",
+      "grade": "A",
+      "title": "业务团队能自己做 AI 应用，为什么仍需要一套工程底座？",
+      "themes": [
+        "Enterprise AI",
+        "Internal Platform",
+        "FDE Productization",
+        "Workflow Ownership",
+        "Governance",
+        "Eternal"
+      ],
+      "deck": "Eternal 披露内部用 Ether 构建了 5,000 多个应用、流程和 Agent，并向外部企业开放。证据支持内部需求发现可由业务团队完成，但还不能证明跨企业复制、客户留存或净节省。",
+      "body_format": "article_text"
     }
   ]
 }
