@@ -135,6 +135,35 @@
         "type": "free"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-029",
+      "added_date": "2026-12-05",
+      "title": "The agentic AI paradox: Control isn’t a brake, it’s an accelerator",
+      "author": [
+        "Joe Depa",
+        "Dr. Harvey Lewis",
+        "Raj Sharma",
+        "Susan Etlinger"
+      ],
+      "publication": "EY",
+      "institution": "EY / Oxford Economics",
+      "source_type": "research_report",
+      "source_url": "https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator",
+      "original_publish_date": "2026-12-03",
+      "estimated_reading_time": "约 20–30 分钟（精读估计）",
+      "topic": "AI 与组织管理",
+      "themes": [
+        "Enterprise AI",
+        "Agent Governance",
+        "运营恢复",
+        "业务控制权",
+        "组织能力"
+      ],
+      "access": {
+        "type": "free"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
