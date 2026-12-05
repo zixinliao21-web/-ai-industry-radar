@@ -106,8 +106,14 @@
     reflect();
     button.hidden = false;
   }
+  function redirectLegacyLink() {
+    if (!byId('business-directory') || location.hash !== '#issue-001') return false;
+    location.replace(goTo('issue-001'));
+    return true;
+  }
+  window.addEventListener('hashchange', redirectLegacyLink);
   async function boot() {
-    if (byId('business-directory') && location.hash === '#issue-001') { location.replace(goTo('issue-001')); return; }
+    if (redirectLegacyLink()) return;
     try {
       const result = await fetch('./business-judgment.json', {cache:'no-store'});
       if (!result.ok) throw Error('目录暂不可用');
