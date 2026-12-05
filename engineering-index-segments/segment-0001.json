@@ -36,6 +36,13 @@
       "date": "2026-12-04",
       "grade": "B",
       "topic": "architecture"
+    },
+    {
+      "id": "2026-12-05-agent-approval-version-bound",
+      "title": "人已经批准，Agent 为什么还是不能执行？让审批绑定到那一版变更",
+      "date": "2026-12-05",
+      "grade": "A",
+      "topic": "architecture"
     }
   ]
 }

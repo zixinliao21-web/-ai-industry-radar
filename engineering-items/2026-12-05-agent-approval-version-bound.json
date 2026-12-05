@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-05-agent-approval-version-bound",
+  "title": "人已经批准，Agent 为什么还是不能执行？让审批绑定到那一版变更",
+  "date": "2026-12-05",
+  "grade": "A",
+  "topic": "architecture",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 76,
+    "impact": 19,
+    "evidence": 17,
+    "mechanism": 18,
+    "applicability": 13,
+    "tradeoffs": 7,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "AWS CloudFormation：使用变更集更新堆栈",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+    },
+    {
+      "title": "AWS CloudFormation：执行变更集",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-execute.html"
+    },
+    {
+      "title": "Kubernetes v1.35：API Concepts / Updates to existing resources",
+      "url": "https://v1-35.docs.kubernetes.io/docs/reference/using-api/api-concepts/"
+    }
+  ],
+  "article_text": "# 人已经批准，Agent 为什么还是不能执行？让审批绑定到那一版变更\n\n## 核心判断\n\n人工审批不能替代写入前的状态校验。人批准的是某个对象在特定条件下发生的具体变化，不是授权 Agent 把今天读到的新状态套进昨天的“同意”。审批应绑定冻结方案，写入服务应验证它依赖的版本仍然成立；遇到冲突时，Agent 可以重新提案，不能替审批人同意。\n\n这和库存预留防超卖是两件事：预留事务回答“这笔写入现在能不能成功”，审批绑定先回答“现在准备执行的还是人当时批准的那笔吗”。\n\n## 故障发生在审批与执行之间\n\n假设销售 Agent 为一笔企业订单生成变更预览：保持数量不变，把交期从 18 日改到 20 日，沿用报价第 24 版。主管批准了这份预览。队列开始处理前，报价已被更新到第 25 版；一个更积极的 Agent 甚至可能顺手改用新的仓库。审批记录如果只存“主管已同意”，执行器无法区分照原计划做、把新报价悄悄代入，和改成另一笔动作。\n\n另一危险是前端先查版本，看到没有变化，再调用无条件更新。只要别的客户端恰好在两次请求之间写入，预览就可能失效而写入仍成功。版本检查必须在持有事实的写入端生效，不是模型调用工具前多读一次。\n\n## 两个生产系统给出的机制\n\nAWS CloudFormation 的变更集让操作者先预览资源会发生哪些变化，预览不更新堆栈，也不保证最终更新成功。执行一个变更集后，同一堆栈关联的其他变更集会被清除，因为它们不再适用于更新后的堆栈。此处有用的是“提案不同于执行”以及“基线变化可以让另一份提案失效”，并非 CloudFormation 在替业务 Agent 做人工审批。[1][2]\n\nKubernetes API 给出更靠近写入端的例子：对现有资源用带有旧 `resourceVersion` 的 PUT 提交更新，服务端能以 HTTP `409 Conflict` 拒绝过时请求。这是丢失更新检测，不代表 Kubernetes 知道该变更是否获人为批准，也不是所有 PATCH 都自动带同样的版本前提。[3]\n\n把两种机制组合到 Agent，是本文的工程推论，不是对上述服务功能的扩张：先把预览固化为可审计的对象，再让服务端用条件写入验证它假设的事实没有过期。\n\n## 让执行器核对三件事\n\n第一，**审批的是哪份方案**。将动作类型、目标 ID、变更前后值、会影响决定的版本或前置条件一起固化。审批记录保存方案 ID、服务端计算的规范化摘要、审批主体和权限范围。审批界面从这份不可编辑内容渲染差异；自然语言说明帮助理解，但不能取代将被执行的字段。模型重写参数就得到新方案，旧批准不能迁移。\n\n第二，**哪些事实仍然成立**。执行时重新核对审批授权和有效期，把订单版本、报价版本等业务前置条件跟写入绑定。依赖由同一服务管理时，可让验证和写入同事务完成，或让条件更新拒绝旧版本。跨服务则只能使用下游真实支持的条件执行或保留机制：先查库存、再发一个无法附带条件的请求，不能宣称提供了相同的保证。业务关键值如果变了，要把新旧差异交回审批；不存在差异时是否允许复用，也要由事先定义的业务规则决定，不由模型判断。\n\n第三，**是否已经执行过**。超时不等于未执行。给一次逻辑动作一个幂等操作 ID；相同 ID 和相同方案可查询已经提交的回执，不能重复写；相同 ID 配不同方案则拒绝。回执查询本身也要检查读权限。对于不能确定是否已产生外部副作用的下游，记录结果待核实，不把超时包装成“失败后重新发起一笔”。\n\n## 用七个用例先测拒绝路径\n\n我用七条构造样本运行了一个纯函数，输入是冻结方案、批准摘要、当前版本和已有回执，不接业务数据库或外部 API。基线未变返回允许尝试写入；报价变更返回预览过期；改写参数但沿用旧批准、撤销执行权限，均拒绝；同一操作同一方案已有回执时只返回回执；同一操作 ID 换方案被拒；关键条件不再满足也拒绝。七个结果符合预期。这里只验证状态分支，不证明并发安全、权限实现或外部写入行为。\n\n生产验收应额外安排两个并发场景：在审批和提交之间改变报价，断言旧请求没有写入；在实际提交成功后模拟响应丢失，断言重试只返回原回执。还要模拟跨服务半完成，确认系统能暴露中间状态而不是宣布整单成功。分别追踪过期预览拒绝数、重审率、重复副作用和无法确认的结果；重审越少未必越好，关键是没有错放旧方案。\n\n## 什么时候值得付出重审成本\n\n盲目绑定整个对象版本，会让对方改一个无关备注也触发重审；只绑定最终的几项写入字段，又可能错过决定依赖的报价条款、权限或可用量。先在一个高影响写动作里列出最小关键依赖，保证任何关键变化都能被写侧观察并拒绝，再评估是否细化版本粒度。对可逆的个人草稿编辑，轻量的撤销和字段校验更划算；对外发送、改价、改交期或其他承诺，应该让系统能回答：“谁同意了什么，以及这个同意在执行时是否仍然适用？”\n\n## 来源\n\n1. [AWS CloudFormation：使用变更集更新堆栈](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)\n2. [AWS CloudFormation：执行变更集](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-execute.html)\n3. [Kubernetes v1.35：API Concepts / Updates to existing resources](https://v1-35.docs.kubernetes.io/docs/reference/using-api/api-concepts/)",
+  "explanation": {
+    "figures": [
+      {
+        "title": "审批过期处理",
+        "caption": "审批与写入分别校验，预览失效应返回差异而不是静默重算。",
+        "after": "让执行器核对三件事",
+        "steps": [
+          {
+            "label": "冻结预览",
+            "detail": "记录目标、差异和关键业务版本。"
+          },
+          {
+            "label": "批准指定方案",
+            "detail": "保存摘要、批准人和适用范围。"
+          },
+          {
+            "label": "写侧核对",
+            "detail": "条件写入拒绝过时版本；变更后需要重审。",
+            "warn": true
+          },
+          {
+            "label": "确认结果",
+            "detail": "以操作 ID 查询已提交回执，不重复产生副作用。"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "报价变更使批准不再适用",
+        "after": "故障发生在审批与执行之间",
+        "text": "假设主管批准的是沿用报价第 24 版的交期变更。提交前报价已是第 25 版，执行器返回预览过期并显示差异，不把第 25 版悄悄代入。"
+      }
+    ]
+  }
+}
