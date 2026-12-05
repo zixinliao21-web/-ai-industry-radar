@@ -13,7 +13,8 @@ jobs:
       (startsWith(github.event.ref, 'radar/publish-') ||
        startsWith(github.event.ref, 'consumer/publish-') ||
        startsWith(github.event.ref, 'deep-read/publish-') ||
-       startsWith(github.event.ref, 'engineering/publish-'))
+       startsWith(github.event.ref, 'engineering/publish-') ||
+       startsWith(github.event.ref, 'business/publish-'))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

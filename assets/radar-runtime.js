@@ -48,7 +48,7 @@
       {href:'./consumer-radar.html',label:'AI C 端产业雷达',short:'C 端产业雷达',active:path.endsWith('/consumer-radar.html')||path.endsWith('/consumer-article.html')},
       {href:'./deep-read.html',label:'Weekly Deep Read',short:'Deep Read',active:path.endsWith('/deep-read.html')||path.endsWith('/deep-read-article.html')},
       {href:'./agent-engineering.html',label:'Agent Engineering',short:'Agent Engineering',active:path.endsWith('/agent-engineering.html')||path.endsWith('/engineering-article.html')},
-      {href:'./business-judgment.html',label:'商业判断',short:'商业判断',active:path.endsWith('/business-judgment.html')}
+      {href:'./business-judgment.html',label:'商业判断',short:'商业判断',active:path.endsWith('/business-judgment.html')||path.endsWith('/business-article.html')}
     ];
   }
   function mountCollectionNav(){

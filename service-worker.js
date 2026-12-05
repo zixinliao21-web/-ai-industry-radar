@@ -1,18 +1,18 @@
-const CACHE='velnar-radar-v58';
+const CACHE='velnar-radar-v59';
 const SHELL=[
   './','./index.html','./article.html',
   './consumer-radar.html','./consumer-article.html',
   './deep-read.html','./deep-read-article.html',
   './agent-engineering.html','./engineering-article.html','./assets/engineering.css','./assets/engineering.js',
-  './business-judgment.html',
+  './business-judgment.html','./business-article.html','./assets/business-judgment.js','./assets/business-judgment.css','./business-judgment.json',
   './manifest.webmanifest',
   './assets/velnar-symbol.svg','./assets/radar-qr.svg',
   './assets/qrcode.min.js','./assets/qrcodejs.LICENSE.txt',
   './assets/share-export-fix.js','./assets/radar-runtime.css','./assets/radar-runtime.js','./assets/state-sync.js','./assets/continue-reading.js','./assets/article-reader.js','./assets/article-completion.js','./assets/research-discussion-bridge.js','./assets/collection-discussion-bridge.js',
   './news-index.json','./consumer-radar.json','./deep-read-index.json'
 ];
-const DATA_FILES=['news-index.json','consumer-radar.json','deep-read-index.json','engineering-index.json'];
-const NETWORK_FIRST_ASSETS=['/assets/radar-runtime.js','/assets/state-sync.js','/assets/continue-reading.js','/assets/article-reader.js','/assets/article-completion.js','/assets/research-discussion-bridge.js','/assets/collection-discussion-bridge.js','/assets/engineering.js','/assets/engineering.css'];
+const DATA_FILES=['news-index.json','consumer-radar.json','deep-read-index.json','engineering-index.json','business-judgment.json'];
+const NETWORK_FIRST_ASSETS=['/assets/radar-runtime.js','/assets/state-sync.js','/assets/continue-reading.js','/assets/article-reader.js','/assets/article-completion.js','/assets/research-discussion-bridge.js','/assets/collection-discussion-bridge.js','/assets/engineering.js','/assets/engineering.css','/assets/business-judgment.js','/assets/business-judgment.css'];
 const SHARE_EXPORT_LOADER="\n;(function(){if(document.querySelector('script[data-velnar-share-export]'))return;var s=document.createElement('script');s.src='./assets/share-export-fix.js';s.async=false;s.setAttribute('data-velnar-share-export','1');document.head.appendChild(s)})();";
 const THEME_META='<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">';
 const RUNTIME_CSS='<link rel="stylesheet" href="./assets/radar-runtime.css">';
@@ -54,6 +54,7 @@ function industryIndexSegmentFor(pathname){const m=pathname.match(/\/news-index-
 function deepReadIndexSegmentFor(pathname){const m=pathname.match(/\/deep-read-index-segments\/(segment-\d+\.json)$/);return m?('deep-read-index-segments/'+m[1]):null}
 function isDeepReadItem(pathname){return /\/deep-read-items\/[^/]+\.json$/.test(pathname)}
 function fallbackFor(pathname){
+  if(pathname.endsWith('/business-article.html'))return './business-article.html';
   if(pathname.endsWith('/business-judgment.html'))return './business-judgment.html';
   if(pathname.endsWith('/engineering-article.html'))return './engineering-article.html';
   if(pathname.endsWith('/agent-engineering.html'))return './agent-engineering.html';

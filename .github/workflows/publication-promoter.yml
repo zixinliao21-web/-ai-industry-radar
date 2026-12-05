@@ -29,7 +29,8 @@ jobs:
        (startsWith(github.event.workflow_run.head_branch, 'radar/publish-') ||
         startsWith(github.event.workflow_run.head_branch, 'consumer/publish-') ||
         startsWith(github.event.workflow_run.head_branch, 'deep-read/publish-') ||
-        startsWith(github.event.workflow_run.head_branch, 'engineering/publish-'))) ||
+        startsWith(github.event.workflow_run.head_branch, 'engineering/publish-') ||
+        startsWith(github.event.workflow_run.head_branch, 'business/publish-'))) ||
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 12

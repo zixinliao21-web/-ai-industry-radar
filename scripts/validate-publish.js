@@ -208,7 +208,8 @@ const summary = {
   industry: checkIndustry(),
   consumer: checkConsumer(),
   deep_read: checkDeepRead(),
-  agent_engineering: checkAgentEngineering()
+  agent_engineering: checkAgentEngineering(),
+  business_judgment: require('./validate-business-judgment').validateBusiness(readJson('business-judgment.json'), m => fail.push('Business Judgment: ' + m))
 };
 checkReleaseLock();
 

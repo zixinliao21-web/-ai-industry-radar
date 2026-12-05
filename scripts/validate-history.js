@@ -88,6 +88,16 @@ const base=arg('--base')||process.env.BASE_SHA;
 if(!base){console.error('VELNAR history validation requires --base <sha> or BASE_SHA');process.exit(2)}
 checkSegmented(base,{name:'Industry',manifest:'news-index.json',itemDir:'news-items',bodyField:'article_text'});
 checkConsumer(base);
+{
+  const before=oldJson(base,'business-judgment.json',false);
+  const now=currentJson('business-judgment.json');
+  const {isDeepStrictEqual}=require('node:util');
+  if (!Array.isArray(now.items) || (before && (!Array.isArray(before.items) ||
+      before.items.length > now.items.length ||
+      before.items.some((item,index) => !isDeepStrictEqual(item, now.items[index]))))) {
+    fail.push('Business Judgment historical content must be unchanged and append-only');
+  }
+}
 if(!fs.existsSync(path.join(root,'engineering-index.json')))fail.push('Agent Engineering manifest missing');
 else {
   const baseline=gitShow(base,'engineering-index.json',false);
