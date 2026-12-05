@@ -1,9 +1,10 @@
 (function continueReadingBootstrap(){
   'use strict';
   const path=location.pathname;
-  const type=path.endsWith('/consumer-radar.html')?'consumer':path.endsWith('/deep-read.html')?'deep':(path.endsWith('/')||path.endsWith('/index.html'))?'industry':null;
+  const type=path.endsWith('/business-judgment.html')?'business':path.endsWith('/consumer-radar.html')?'consumer':path.endsWith('/deep-read.html')?'deep':(path.endsWith('/')||path.endsWith('/index.html'))?'industry':null;
   if(!type)return;
   const href={
+    business:id=>'./business-article.html?id='+encodeURIComponent(id),
     industry:id=>'./article.html?id='+encodeURIComponent(id),
     consumer:id=>'./consumer-article.html?id='+encodeURIComponent(id),
     deep:id=>'./deep-read-article.html?id='+encodeURIComponent(id)
@@ -13,6 +14,7 @@
   function catalog(){try{return typeof items!=='undefined'&&Array.isArray(items)?items:[]}catch{return[]}}
   function state(){try{return window.__velnarSync?.getState?.()||null}catch{return null}}
   function candidate(){
+    if(type==='business')return window.__velnarBusinessContinue?.()||null;
     const s=state(),list=catalog();if(!s||!list.length)return null;
     const prefix=type+':',records=Object.entries(s.reading||{})
       .filter(([key,v])=>key.startsWith(prefix)&&v&&Number(v.progress)>=.04&&Number(v.progress)<.97)
@@ -54,6 +56,7 @@
     return true;
   }
   function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  if(type==='business')window.addEventListener('velnar:business-catalogue',render);
   window.addEventListener('velnar:sync-applied',()=>setTimeout(render,0));
   window.addEventListener('pageshow',()=>setTimeout(render,0));
   const timer=setInterval(()=>{tries++;if(render()||tries>100)clearInterval(timer)},120);
