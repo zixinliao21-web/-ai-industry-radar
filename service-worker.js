@@ -1,10 +1,10 @@
-const CACHE='velnar-radar-v59';
+const CACHE='velnar-radar-v60';
 const SHELL=[
   './','./index.html','./article.html',
   './consumer-radar.html','./consumer-article.html',
   './deep-read.html','./deep-read-article.html',
   './agent-engineering.html','./engineering-article.html','./assets/engineering.css','./assets/engineering.js',
-  './business-judgment.html','./business-article.html','./assets/business-judgment.js','./assets/business-judgment.css','./business-judgment.json',
+  './business-judgment.html','./business-article.html','./assets/business-judgment.js','./assets/business-judgment.css','./business-judgment.json','./assets/radar-archive-shell.css','./assets/radar-article-shell.css',
   './manifest.webmanifest',
   './assets/velnar-symbol.svg','./assets/radar-qr.svg',
   './assets/qrcode.min.js','./assets/qrcodejs.LICENSE.txt',
@@ -12,7 +12,7 @@ const SHELL=[
   './news-index.json','./consumer-radar.json','./deep-read-index.json'
 ];
 const DATA_FILES=['news-index.json','consumer-radar.json','deep-read-index.json','engineering-index.json','business-judgment.json'];
-const NETWORK_FIRST_ASSETS=['/assets/radar-runtime.js','/assets/state-sync.js','/assets/continue-reading.js','/assets/article-reader.js','/assets/article-completion.js','/assets/research-discussion-bridge.js','/assets/collection-discussion-bridge.js','/assets/engineering.js','/assets/engineering.css','/assets/business-judgment.js','/assets/business-judgment.css'];
+const NETWORK_FIRST_ASSETS=['/assets/radar-runtime.js','/assets/state-sync.js','/assets/continue-reading.js','/assets/article-reader.js','/assets/article-completion.js','/assets/research-discussion-bridge.js','/assets/collection-discussion-bridge.js','/assets/engineering.js','/assets/engineering.css','/assets/business-judgment.js','/assets/business-judgment.css','/assets/radar-archive-shell.css','/assets/radar-article-shell.css'];
 const SHARE_EXPORT_LOADER="\n;(function(){if(document.querySelector('script[data-velnar-share-export]'))return;var s=document.createElement('script');s.src='./assets/share-export-fix.js';s.async=false;s.setAttribute('data-velnar-share-export','1');document.head.appendChild(s)})();";
 const THEME_META='<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">';
 const RUNTIME_CSS='<link rel="stylesheet" href="./assets/radar-runtime.css">';

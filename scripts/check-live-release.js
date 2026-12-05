@@ -29,7 +29,7 @@ if (businessRaw !== null) {
       const fs=require('node:fs');
       const path=require('node:path');
       for(const [name,raw] of [['business-judgment.json',businessRaw],
-        ...await Promise.all(['business-judgment.html','business-article.html','assets/business-judgment.js','assets/business-judgment.css'].map(async name => [name,await get(name,'text')]))]){
+        ...await Promise.all(['business-judgment.html','business-article.html','assets/business-judgment.js','assets/business-judgment.css','assets/radar-archive-shell.css','assets/radar-article-shell.css','assets/continue-reading.js'].map(async name => [name,await get(name,'text')]))]){
         const expected=fs.readFileSync(path.resolve(__dirname,'..',name),'utf8');
         if(raw!==expected)failures.push('live Business Judgment bytes differ: '+name);
       }

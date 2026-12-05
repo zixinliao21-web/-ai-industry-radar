@@ -45,16 +45,16 @@ for (const file of htmlFiles) {
 }
 
 const requiredRefs = {
-  'index.html':['assets/radar-runtime.js','assets/state-sync.js','assets/continue-reading.js'],
+  'index.html':['assets/radar-archive-shell.css','assets/radar-runtime.js','assets/state-sync.js','assets/continue-reading.js'],
   'consumer-radar.html':['assets/radar-runtime.js','assets/state-sync.js','assets/continue-reading.js'],
   'deep-read.html':['assets/radar-runtime.js','assets/state-sync.js','assets/continue-reading.js'],
-  'article.html':['assets/radar-runtime.js','assets/state-sync.js','assets/article-reader.js','assets/article-completion.js'],
+  'article.html':['assets/radar-article-shell.css','assets/radar-runtime.js','assets/state-sync.js','assets/article-reader.js','assets/article-completion.js'],
   'consumer-article.html':['assets/radar-runtime.js','assets/state-sync.js','assets/article-reader.js','assets/article-completion.js'],
   'deep-read-article.html':['assets/radar-runtime.js','assets/state-sync.js','assets/article-reader.js','assets/article-completion.js'],
   'agent-engineering.html':['assets/engineering.js','assets/engineering.css'],
   'engineering-article.html':['assets/engineering.js','assets/engineering.css'],
-  'business-judgment.html':['assets/radar-runtime.js','assets/business-judgment.js','assets/business-judgment.css'],
-  'business-article.html':['assets/radar-runtime.js','assets/business-judgment.js','assets/business-judgment.css']
+  'business-judgment.html':['assets/radar-archive-shell.css','assets/radar-runtime.js','assets/business-judgment.js','assets/continue-reading.js'],
+  'business-article.html':['assets/radar-article-shell.css','assets/radar-runtime.js','assets/business-judgment.js','assets/business-judgment.css']
 };
 for (const [file, refs] of Object.entries(requiredRefs)) {
   const html = read(file);

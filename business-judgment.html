@@ -1,38 +1,31 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="VELNAR 商业判断：用真实案例、行为证据和小实验，判断什么值得做。">
-  <title>商业判断 · VELNAR Research</title>
-  <link rel="icon" href="./assets/velnar-symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/radar-runtime.css">
-  <link rel="stylesheet" href="./assets/business-judgment.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f7">
+<meta name="description" content="VELNAR 商业判断：用真实案例、行为证据和小实验，判断什么值得做。">
+<title>商业判断 · VELNAR Research</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/velnar-symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/radar-archive-shell.css">
+<link rel="stylesheet" href="./assets/radar-runtime.css">
+<script defer src="./assets/radar-runtime.js"></script>
+<script defer src="./assets/business-judgment.js"></script>
+<script defer src="./assets/continue-reading.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#content">跳转到正文</a>
+<a class="skip-link" href="#content">跳到内容</a>
 <main class="shell" id="content">
-  <header class="brandbar">
-    <div class="brandlock"><img class="brandmark" src="./assets/velnar-symbol.svg" alt=""><span class="brandname">VELNAR</span><span class="brandtag">Research</span></div>
-    <div class="brand-actions"></div>
-  </header>
-  <section class="hero" aria-labelledby="page-title">
-    <div class="eyebrow">BUSINESS JUDGMENT</div>
-    <h1 id="page-title">商业判断</h1>
-    <p>拆解真实案例里的取舍：谁一直在为问题付出代价，现有做法为什么不够，以及什么证据值得我们继续做。</p>
-  </section>
-  <div class="archive" id="business-directory">
-    <p id="business-status" class="status" role="status">正在读取目录…</p>
-    <section aria-labelledby="unread-heading">
-      <h2 id="unread-heading">未读 <span id="business-unread-count"></span></h2><div id="business-unread" class="listing"></div>
-    </section>
-    <section aria-labelledby="read-heading">
-      <h2 id="read-heading">已读 <span id="business-read-count"></span></h2><div id="business-read" class="listing"></div>
-    </section>
+  <div class="brandbar"><div class="brandlock"><img class="brandmark" src="./assets/velnar-symbol.svg" alt="VELNAR"><span class="brandname">VELNAR</span><span class="brandtag">商业判断</span></div><div class="brand-actions"><span class="archive-mark">Research archive</span></div></div>
+  <section class="hero" aria-labelledby="pageTitle"><div><div class="eyebrow">Business Judgment · Product Decisions</div><h1 id="pageTitle">商业判断</h1><p>拆解真实案例里的取舍：谁一直在为问题付出代价，现有做法为什么不够，以及什么证据值得我们继续做。</p></div><div class="hero-note"><b>Research archive</b><span id="updated" class="updated"></span><br><span class="hero-note-copy">目录保持简洁，完整判断进入独立文章。阅读状态保存在当前设备。</span></div></section>
+  <div class="stats" id="stats" aria-label="商业判断阅读统计"></div>
+  <div id="business-directory">
+    <p id="business-status" class="section-desc" role="status">正在读取目录…</p>
+    <section class="section unread" id="unreadSection" aria-labelledby="unreadHeading"><div class="section-head"><div class="section-title-wrap"><div class="section-title" id="unreadHeading">UNREAD · 未读</div><div class="section-desc">Fresh research awaiting review</div></div><div class="section-count" id="business-unread-count"></div></div><div class="list" id="business-unread"></div></section>
+    <section class="section read" id="readSection" aria-labelledby="readHeading"><div class="section-head"><div class="section-title-wrap"><div class="section-title" id="readHeading">READ · 已读</div><div class="section-desc">Manually reviewed research archive</div></div><div class="section-count" id="business-read-count"></div></div><div class="list" id="business-read"></div></section>
   </div>
+  <div class="legend"><span>期号用于检索，不是评级。</span><span>VELNAR · BUSINESS JUDGMENT</span></div>
 </main>
-<script src="./assets/radar-runtime.js" defer></script>
-<script src="./assets/business-judgment.js" defer></script>
 </body>
 </html>

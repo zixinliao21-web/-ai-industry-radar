@@ -1,32 +1,30 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="VELNAR 商业判断：用真实案例、行为证据和小实验，判断什么值得做。">
-  <title>文章 · 商业判断 · VELNAR Research</title>
-  <link rel="icon" href="./assets/velnar-symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/radar-runtime.css">
-  <link rel="stylesheet" href="./assets/business-judgment.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f7">
+<meta name="description" content="VELNAR 商业判断研究正文">
+<title>文章 · 商业判断 · VELNAR Research</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/velnar-symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/radar-article-shell.css">
+<link rel="stylesheet" href="./assets/radar-runtime.css">
+<link rel="stylesheet" href="./assets/business-judgment.css">
+<script defer src="./assets/radar-runtime.js"></script>
+<script defer src="./assets/business-judgment.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#content">跳转到正文</a>
-<main class="shell" id="content">
-  <header class="brandbar">
-    <div class="brandlock"><img class="brandmark" src="./assets/velnar-symbol.svg" alt=""><span class="brandname">VELNAR</span><span class="brandtag">Research</span></div>
-    <div class="brand-actions"></div>
-  </header>
-  <div class="reading" id="business-reader">
-    <div class="toolbar">
-      <a href="./business-judgment.html">‹ 返回商业判断目录</a>
-      <button id="business-mark-read" class="control" type="button" hidden>标记已读</button>
-    </div>
-    <p id="business-status" class="status" role="status">正在读取文章…</p>
-    <article class="opening" id="business-body" aria-labelledby="article-title" hidden></article>
-  </div>
+<a class="skip-link" href="#articleRoot">跳到文章</a><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+<main id="business-reader">
+  <div class="brandbar"><div class="brandlock"><img class="brandmark" src="./assets/velnar-symbol.svg" alt="VELNAR"><span class="brandname">VELNAR</span><span class="product">商业判断</span></div><span class="mode">Research note</span></div>
+  <div class="topbar"><a class="control" href="./business-judgment.html" aria-label="返回商业判断目录">← 返回目录</a><div class="top-actions"><button id="business-mark-read" class="control" type="button" hidden>标记已读</button></div></div>
+  <div class="toc-shell" id="tocShell"><nav class="toc" id="toc" aria-label="文章章节"></nav></div>
+  <p id="business-status" role="status">正在读取文章…</p>
+  <div id="articleRoot"><article class="article" id="business-body" aria-labelledby="article-title" hidden></article></div>
+  <nav class="archive-nav" id="archiveNav" aria-label="文章前后导航"></nav>
+  <div class="footerbrand"><img src="./assets/velnar-symbol.svg" alt=""><span>VELNAR · BUSINESS JUDGMENT</span></div>
 </main>
-<script src="./assets/radar-runtime.js" defer></script>
-<script src="./assets/business-judgment.js" defer></script>
+<button class="to-top" id="toTop" type="button" aria-label="返回顶部">↑</button>
 </body>
 </html>
