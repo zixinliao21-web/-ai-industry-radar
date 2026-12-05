@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="VELNAR 商业判断：用真实案例、行为证据和小实验，判断什么值得做。">
+  <title>商业判断 · VELNAR Research</title>
+  <link rel="icon" href="./assets/velnar-symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/radar-runtime.css">
+  <style>
+  :root{--bg:#f3f4f7;--card:#fff;--text:#111214;--muted:#5d606c;--line:#e3e5ea;--brand:#080c43;--soft:#f8f8fa;--accent:#315fc4}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .shell{max-width:980px;margin:auto;padding:22px 22px 72px}
+  .brandbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 4px 17px;border-bottom:1px solid var(--line);margin-bottom:44px}
+  .brandlock,.brand-actions{display:flex;align-items:center;gap:9px;min-width:0}
+  .brandmark{width:29px;height:29px}
+  .brandname{color:var(--brand);font-size:12px;font-weight:800;letter-spacing:.17em}
+  .brandtag{font-size:11px;color:var(--muted)}
+  .hero,.reading{width:min(100%,760px);margin-inline:auto}
+  .hero{padding-block:18px 34px}
+  .eyebrow,.issue{font-size:.75rem;letter-spacing:.13em;font-weight:700;color:var(--muted)}
+  h1,h2,h3{line-height:1.35;letter-spacing:-.025em;margin:0}
+  h1{font-size:clamp(2.5rem,8vw,4rem);margin:.18em 0 .24em}
+  .hero p{margin:0;max-width:40ch;color:var(--muted)}
+  .opening{background:var(--card);padding:clamp(20px,5vw,44px);border:1px solid var(--line);border-radius:21px}
+  .opening h2{font-size:clamp(1.5rem,4vw,2rem);margin:.45em 0 .6em}
+  .opening h3{font-size:1.1rem;margin:1.65em 0 .5em}
+  p{margin:.6em 0}.lead{font-weight:600}
+  ol,ul{padding-inline-start:1.4rem}
+  li+li{margin-top:.38rem}
+  a{color:var(--accent);text-underline-offset:.18em}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .trial{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:12px 17px;margin-top:24px}
+  summary{cursor:pointer;font-size:1rem;font-weight:700;padding:4px 0}
+  .trial dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:.93rem;margin:14px 0 5px}.trial dd{margin:0}.trial dt{font-weight:650}
+  .refs{font-size:.85rem;margin-top:1.4em;color:var(--muted)}
+  .return{margin:23px 0 0;font-size:.875rem}
+  .skip-link{position:absolute;left:12px;top:12px;transform:translateY(-200%);z-index:120;background:var(--card);padding:7px 14px}.skip-link:focus{transform:none}
+  @media(max-width:640px){.shell{padding-inline:16px}.brandbar{margin-bottom:25px}.brandtag{display:none}.trial dl{grid-template-columns:1fr;gap:3px}.trial dd:not(:last-child){margin-bottom:7px}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#content">跳转到正文</a>
+<main class="shell" id="content">
+  <header class="brandbar">
+    <div class="brandlock"><img class="brandmark" src="./assets/velnar-symbol.svg" alt=""><span class="brandname">VELNAR</span><span class="brandtag">Research</span></div>
+    <div class="brand-actions"></div>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="eyebrow">BUSINESS JUDGMENT</div>
+    <h1 id="page-title">商业判断</h1>
+    <p>拆解真实案例里的取舍：谁一直在为问题付出代价，现有做法为什么不够，以及什么证据值得我们继续做。</p>
+  </section>
+  <div class="reading">
+    <article class="opening" id="issue-001" aria-labelledby="issue-title">
+      <div class="issue">试刊 01 · 需求验证</div>
+      <h2 id="issue-title">一个痛点，到底有多痛？</h2>
+      <p class="lead">别问「你会用吗？」先问：「上次发生是什么时候？你怎么解决的？如果不管它，会损失什么？」</p>
+      <p>假设有人说「社团临时改会议室很烦」。如果大家在群里发一条消息就能解决，做一个更漂亮的提醒只是换了入口。如果负责人几乎每次都要逐个确认、有人仍跑错地方，真正值得验证的可能不是提醒，而是能否在出发前确认信息已经传到关键的人。严重程度要看实际代价，不能从抱怨的语气推断。</p>
+      <h3>两个真实案例：什么时候继续，什么时候不做</h3>
+      <p>Buffer 最早只做一件事：安排推文定时发布。团队回顾称，首版没有分析和协作功能，上线四天后出现第一位付费用户。这笔钱比「点子不错」更能支撑下一轮投入，但一单不能证明留存或市场规模。<a href="https://buffer.com/resources/from-0-to-1000000-users-the-journey-and-statistics-of-buffer/">Buffer 团队回顾</a></p>
+      <p>英国 Home Office Digital 做完一项公共服务的早期探索和原型后，选择不进入下一阶段。他们发现已有工具和流程可以覆盖部分需求，于是把研究与改进建议交回相关团队。这个案例不提供付费证据，但示范了另一种判断：问题真实，也未必值得新建产品。<a href="https://hodigital.blog.gov.uk/2025/08/20/deciding-not-to-build-a-new-service-why-stopping-can-be-the-right-outcome/">Home Office Digital 项目复盘</a></p>
+      <h3>先赢过现有做法，再写下一版</h3>
+      <ol>
+        <li><strong>找最近的实例。</strong>和几位明确属于目标人群的人聊最近一次，不演示产品。记下谁做了什么、花了多少时间、拖延或出错的后果；没有发生过，就别记成一个需求。</li>
+        <li><strong>承认最强的替代方案。</strong>群消息、表格、同事口头确认，甚至什么都不做，都可能是对方的最优解。比较替代方案的真实成本，而不是列我们比它多多少功能。</li>
+        <li><strong>先人工交付结果。</strong>用一周跑一次窄场景，和现有做法对照。看对方是否愿意拿出真实任务、单独再用一次，或者由有预算的人约定有范围的试点。测的是行为，不是口头满意度。</li>
+      </ol>
+      <p><strong>怎么决策：</strong>同一类人反复遇到问题、有可核对的代价，而且你的办法赢过现有做法，再做更完整的一版。如果问题真实但集中在小群体，先收窄；如果原来做法已经足够，就停。如果这一周没碰到真实事件，只能说还没测到，不能说没人需要。高频低损失、低频高损失的场景，也不该用同一条阈值。</p>
+      <details class="trial">
+        <summary>展开：一页判断卡</summary>
+        <dl>
+          <dt>谁，什么时候</dt><dd>___ 在 ___ 情况下，想完成 ___。</dd>
+          <dt>上次的代价</dt><dd>最近一次发生在 ___；他们付出了 ___，证据是 ___。</dd>
+          <dt>当前替代方案</dt><dd>他们现在用 ___；它解决了 ___，但没解决 ___。</dd>
+          <dt>最小承诺</dt><dd>请 ___ 在 ___ 之前用一件真实任务试一次；记录 ___。</dd>
+          <dt>提前写下判断</dt><dd>出现 ___ 就继续；出现 ___ 就收窄或停止。</dd>
+        </dl>
+      </details>
+      <p class="refs">延伸阅读：<a href="https://www.gov.uk/service-manual/user-research/user-research-in-discovery">GOV.UK 服务手册：在早期探索中研究用户的现有做法</a>。案例用于拆解判断机制，不用于估算市场。</p>
+    </article>
+    <p class="return"><a href="./index.html">返回产业雷达</a></p>
+  </div>
+</main>
+<script src="./assets/radar-runtime.js" defer></script>
+</body>
+</html>
