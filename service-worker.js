@@ -1,9 +1,10 @@
-const CACHE='velnar-radar-v57';
+const CACHE='velnar-radar-v58';
 const SHELL=[
   './','./index.html','./article.html',
   './consumer-radar.html','./consumer-article.html',
   './deep-read.html','./deep-read-article.html',
   './agent-engineering.html','./engineering-article.html','./assets/engineering.css','./assets/engineering.js',
+  './business-judgment.html',
   './manifest.webmanifest',
   './assets/velnar-symbol.svg','./assets/radar-qr.svg',
   './assets/qrcode.min.js','./assets/qrcodejs.LICENSE.txt',
@@ -53,6 +54,7 @@ function industryIndexSegmentFor(pathname){const m=pathname.match(/\/news-index-
 function deepReadIndexSegmentFor(pathname){const m=pathname.match(/\/deep-read-index-segments\/(segment-\d+\.json)$/);return m?('deep-read-index-segments/'+m[1]):null}
 function isDeepReadItem(pathname){return /\/deep-read-items\/[^/]+\.json$/.test(pathname)}
 function fallbackFor(pathname){
+  if(pathname.endsWith('/business-judgment.html'))return './business-judgment.html';
   if(pathname.endsWith('/engineering-article.html'))return './engineering-article.html';
   if(pathname.endsWith('/agent-engineering.html'))return './agent-engineering.html';
   if(pathname.endsWith('/article.html'))return './article.html';
