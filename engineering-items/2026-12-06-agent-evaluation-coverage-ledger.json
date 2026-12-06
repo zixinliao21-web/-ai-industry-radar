@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-06-agent-evaluation-coverage-ledger",
+  "title": "线上抽样评估全绿，为什么 Agent 的订单仍然丢了？先把分母从 Trace 里拿出来",
+  "date": "2026-12-06",
+  "grade": "A",
+  "topic": "evaluation-reliability",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 75,
+    "impact": 19,
+    "evidence": 16,
+    "mechanism": 18,
+    "applicability": 13,
+    "tradeoffs": 7,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "AWS AgentCore：Evaluation types",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html"
+    },
+    {
+      "title": "AWS AgentCore：Ground truth evaluations",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ground-truth-evaluations.html"
+    },
+    {
+      "title": "OpenTelemetry：Sampling",
+      "url": "https://opentelemetry.io/docs/concepts/sampling/"
+    },
+    {
+      "title": "OpenTelemetry：Traces Data Model",
+      "url": "https://opentelemetry.io/docs/specs/otel/trace/data-model/"
+    }
+  ],
+  "article_text": "# 线上抽样评估全绿，为什么 Agent 的订单仍然丢了？先把分母从 Trace 里拿出来\n\n**研究日期：2026-12-06｜主题：评估与可靠性｜等级 A｜证据成熟度：EXPERIMENTAL**\n\n## 故障：仪表盘只数交得上评估的任务\n\n一个接单 Agent 的在线评估连续两天全绿，运营却发现有几笔已经受理的单没有进订单库。假设故障发生在任务队列切换：请求受理记录已经存在，但新 Worker 没有完成工具调用，部分 Trace 的结束事件也没写出。评估面板只看收到的完整轨迹，那么最值得检查的几笔作业，恰好不在它的分母里。\n\n这种问题与“评估器判错”不同。评估器可能准确判断了自己收到的记录，但线上看板把「有资料且被选中的任务表现」误读成了「全部已受理任务的表现」。要修的是覆盖口径，不是单独换一个更聪明的裁判。\n\n## 证据：采到轨迹与知道结果是两回事\n\nAWS 的 AgentCore 文档将线上评估与按需评估分开：线上可依配置采样、过滤会话；按需可以指定相关 Span 或 Trace。文档还说明，依赖参考答案等 Ground Truth 占位字段的自定义评估不能用于其在线评估配置。这个限制描述的是该服务的接口，不表示业务系统不能用自己的订单或回执作独立核验。[1][2]\n\nOpenTelemetry 文档指出，仅用头部采样无法保证保留全部后来发生错误的 Trace；尾部采样能利用轨迹各部分的已知信息来决定保留。即使有 Sampled 标记，也不保证每个 Span 都被成功导出。换句话说，调整评估采样比例、调整采集策略、修复轨迹丢失是三件事；把第一层配成 100% 不会自动修好后两层。[3][4]\n\n以下是基于这些边界提出的工程方案，不是 AWS 或 OpenTelemetry 对某套订单系统的生产成效验证。\n\n## 机制：让业务记录与轨迹分别负责\n\n1. **受理账给分母。** 在服务确认受理时落一条可恢复的记录：业务操作 ID、工作流和版本、应完成时间。重试沿用业务操作 ID，尝试可单独编号。若实际动作不能从自己的库独立确认，应先约定外部回执或可查状态，不能用 Trace 替代回执。\n2. **结果账负责走没走完。** 在同一时间窗口把受理记录与订单/回执按业务 ID 左连接。窗口要跨过给定流程的完成期限，区分已完成、规则拒绝、仍在时限内、已超时且结果未知。拒绝非法操作可能是系统正确行为；不要为了一个成功率把拒绝和丢单计成同类。\n3. **诊断账负责解释。** 额外连接 Trace、采样状态和评估输出；分别计已受理中应当可关联多少、实际关联多少，以及已纳入评估样本中评估器成功返回多少。可以对业务高风险类做定向补样，但要与常规随机样本分开标记，不把过度抽样的异常直接当总体发生率。\n\n## 诊断：同一个绿色分数可能指向三种不同的工作\n\n假设一天受理 1,000 个到期任务。结果账确认其中 930 个成功，50 个符合规则地拒绝，20 个没有终态。这是业务检查，下一步是查最后 20 个。另一个视图上，评估器给抽到的 100 条轨迹打出 98 条合格，这不是 98% 的业务任务成功率。如果未终态的 20 个大多没轨迹，要查受理后到运行时的断点；如果都有关联轨迹，却因过滤条件没入评估，要查覆盖配置；如果已入评估但裁判误判，再调整评分规则。三条排障路径不应由同一个平均分决定。\n\n## 验证：先做一次故障演练\n\n用测试环境构造四组任务：按时成功、正确拒绝、受理后 Worker 中止、动作已完成但 Trace 导出失败。再追加同一个业务 ID 的重试和一笔尚未跨时限的慢单。验收时要求总受理数不因 Trace 消失而减少；前两组按业务结果归类，未完成和缺遥测给出不同告警，重复尝试不抬高分母，慢单跨时限前不误报。最后模拟迟到回执，验证系统能更新状态又保留原来超时的证据。可先用不接触真实客户数据的小样验收计算，之后才决定线上保留多少诊断轨迹。\n\n## 适用边界与取舍\n\n采样与过滤有真实的算力、成本和隐私价值，不必无限保留输入输出。保留最少的业务事件、键和结果，限制可访问人群；业务 ID 关联只对有权限的故障排查开放。对于没有明确终态的头脑风暴助手，受理账只能度量送达与响应，不能替用户定义任务是否有用。对于副作用流程，则要由可核验的业务结果定义成功。**先让每个受理动作都出现在一个可核对的账上，再用抽样轨迹解释其中一些为什么表现好或坏。**\n\n## 原始来源\n\n1. [AWS：Evaluation types](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html)。\n2. [AWS：Ground truth evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ground-truth-evaluations.html)。\n3. [OpenTelemetry：Sampling](https://opentelemetry.io/docs/concepts/sampling/)。\n4. [OpenTelemetry：Traces Data Model](https://opentelemetry.io/docs/specs/otel/trace/data-model/)。",
+  "explanation": {
+    "figures": [
+      {
+        "title": "业务事实与抽样诊断走两条线",
+        "caption": "没有被选中或没有完整轨迹的任务，仍须保留在受理侧分母中。",
+        "after": "机制：让业务记录与轨迹分别负责",
+        "steps": [
+          {
+            "label": "记受理",
+            "detail": "为可恢复的真实业务动作保存 ID 和完成期限。"
+          },
+          {
+            "label": "核结果",
+            "detail": "按业务 ID 对账，缺终态保留为可见状态。",
+            "warn": true
+          },
+          {
+            "label": "关联诊断",
+            "detail": "独立计算 Trace 覆盖率、采样率和合格率。"
+          }
+        ]
+      }
+    ]
+  }
+}
