@@ -33,6 +33,22 @@
       ],
       "deck": "Eternal 披露内部用 Ether 构建了 5,000 多个应用、流程和 Agent，并向外部企业开放。证据支持内部需求发现可由业务团队完成，但还不能证明跨企业复制、客户留存或净节省。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-06-A1",
+      "date": "2026-12-06",
+      "grade": "A",
+      "title": "AI 项目占比上升，为什么交付生意还得另算一笔账？",
+      "themes": [
+        "Enterprise AI",
+        "AI Consulting",
+        "FDE Productization",
+        "Delivery Economics",
+        "Revenue Mix",
+        "Wavestone"
+      ],
+      "deck": "Wavestone 披露 AI 相关业务占营收 24%，高于上一完整财年的 17%，同期集团营收同比基本持平。看 AI 交付机会，既要追踪客户的钱从哪里来，也要算每次上线消耗多少不可复用的人力。",
+      "body_format": "article_text"
     }
   ]
 }
