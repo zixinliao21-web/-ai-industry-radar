@@ -43,6 +43,13 @@
       "date": "2026-12-05",
       "grade": "A",
       "topic": "architecture"
+    },
+    {
+      "id": "2026-12-06-agent-evaluation-coverage-ledger",
+      "title": "线上抽样评估全绿，为什么 Agent 的订单仍然丢了？先把分母从 Trace 里拿出来",
+      "date": "2026-12-06",
+      "grade": "A",
+      "topic": "evaluation-reliability"
     }
   ]
 }
