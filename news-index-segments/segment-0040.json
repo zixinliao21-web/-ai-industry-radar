@@ -49,6 +49,22 @@
       ],
       "deck": "Wavestone 披露 AI 相关业务占营收 24%，高于上一完整财年的 17%，同期集团营收同比基本持平。看 AI 交付机会，既要追踪客户的钱从哪里来，也要算每次上线消耗多少不可复用的人力。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-07-A1",
+      "date": "2026-12-07",
+      "grade": "A",
+      "title": "企业 AI 交付怎样少返工？先把采购例外写进验收范围",
+      "themes": [
+        "Enterprise AI",
+        "Procurement",
+        "Workflow Ownership",
+        "FDE Productization",
+        "Coupa",
+        "NRI"
+      ],
+      "deck": "野村综合研究所把五类间接采购流程、约 90 项交付材料和 60 多个配置领域的默认值做成 Coupa 实施包。对小团队，值得复用的是可明确报价和验收的业务范围，以及超出范围时由谁接手。",
+      "body_format": "article_text"
     }
   ]
 }
