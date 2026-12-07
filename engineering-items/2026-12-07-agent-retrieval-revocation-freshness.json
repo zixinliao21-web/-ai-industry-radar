@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-07-agent-retrieval-revocation-freshness",
+  "title": "文档权限撤了，Agent 为什么还能引用？权限变化也要进索引验收",
+  "date": "2026-12-07",
+  "grade": "A",
+  "topic": "knowledge-data",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 77,
+    "impact": 19,
+    "evidence": 18,
+    "mechanism": 18,
+    "applicability": 13,
+    "tradeoffs": 7,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "Microsoft Learn：Query Knowledge Base via API or MCP",
+      "url": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve"
+    },
+    {
+      "title": "Microsoft Learn：Index document ACLs using the push REST API",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-index-access-control-lists-and-rbac-push-api"
+    },
+    {
+      "title": "Microsoft Learn：Use a SharePoint Indexer to Ingest Permission Metadata",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists"
+    }
+  ],
+  "article_text": "# 文档权限撤了，Agent 为什么还能引用？权限变化也要进索引验收\n\n**研究日期：2026-12-07｜知识与数据｜A级｜证据成熟度：EXPERIMENTAL**\n\n## 故障：内容没有变，但能读的人变了\n\n一个采购知识助手昨天帮一位成员找到供应合同。今天该成员转岗，源系统已取消他对采购目录的访问。合同文字没有改，索引却保留昨天的授权；上一轮回答和引用摘要也可能还在缓存。此时模型生成的答案看起来很准确，问题是它不该再用这份材料回答。将授权撤回当成权限后台自己的事，会漏掉所有派生的阅读入口。\n\n## 证据：查索引的服务能进门，与具体用户能读文件，是两个问题\n\nMicrosoft 的 Foundry IQ 文档区分发起搜索请求的服务身份和作为文档权限判断对象的实际用户。索引型知识源可以在导入时带上权限元数据，查询时按用户身份过滤；远程 SharePoint 路径可用用户身份到源处检索。两种方式的权限记录和传播路径不同，不能因为都能在问答里出引用，就认为撤回生效的方式一样。[1]\n\n在手动推送文档权限的路径上，文档明确说：源权限变化不会自动出现在索引里，必须更新受影响的文档或重新导入。[2] 在 SharePoint 索引器路径上，普通增量处理能刷新检测到的特定项目权限变化；站点或文档库级别变化，以及漏掉的通知，可能需要另外发起权限重同步或重处理。[3] 这两条是产品文档里的机制，不是该云服务实际泄露或某个客户故障的报告。\n\n## 设计：把撤权做成可观察的发布链路\n\n1. **保存来源和权限状态。** 文档分块时保留源对象 ID，并明确索引权限来自哪里、何时刷新。收到撤权信号时，把受影响的索引材料标为待权限复核。若业务风险要求立即拦截，就在受信查询层先按源端复核或对相关私有材料暂时停用；不要等到模型已经读到片段才要求它不引用。\n2. **分清已经改配置与真的生效。** 任一权限变更最终要从授权和不授权两边查询来核验。对文档本身、上层文件夹和用户组变化，分别记录源端开始拒绝、查询层拒绝、所有检索路径完成复核的时间。失败时可以只让助手回答仍可验证的公开知识，并说明可用范围有限，不能把无结果写成“不存在”。\n3. **把派生内容一起纳入。** 如果答案缓存、引用预览、摘要、会话续聊可重新展示内容，保留最小的来源依赖以便重新判断。命中过去的缓存先验权限，再展示正文、标题或引用。只安排未来的访问控制，不声称可以收回对方过去已经合法看到的内容。\n\n## 验收：同一份虚构合同，两类账号\n\n在测试租户创建一份不含真实业务信息的样本文档。甲乙最初都有权限，用正常流程建立搜索和引用缓存；撤回乙在源端的权限，保留甲，用各自正常入口再次查询。验收重点有三条：乙从实时搜索、新引用及缓存拿不到被限制的测试内容；甲仍可读取，避免用“一律不返回”伪装正确；检查记录可以区分是权限尚未同步、内容不可用，还是另有合法授权仍然生效。再测试目录级变更和同步任务失败，看系统能否拒绝未完成复核的相关私有内容。测试只在自己控制的租户和虚构数据上进行。\n\n## 取舍：为敏感来源付新鲜度成本\n\n每次回源会增加延迟，并依赖源端的稳定性；如果源系统没有可读权限版本，就用可解释的时限和保守失败策略，不能虚构一个版本号。全量重索引又会占用吞吐。可按敏感程度选择：普通资料容许有记录的索引刷新窗口；容易造成商业损失的资料，先设计回源、暂时屏蔽或小范围重同步。做到这一点，再讨论召回率和响应速度。**一条引用要可信，不只要来自真实文档，还要确认当前这个人有资格读到它。**\n\n## 原始来源\n\n1. [Microsoft Learn：Foundry IQ 的检索与权限身份](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve)。\n2. [Microsoft Learn：手动推送文档 ACL 与变更维护](https://learn.microsoft.com/en-us/azure/search/search-index-access-control-lists-and-rbac-push-api)。\n3. [Microsoft Learn：SharePoint 索引器的权限更新与权限重同步](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists)。",
+  "explanation": {
+    "figures": [
+      {
+        "title": "撤权从源端传到每个读取入口",
+        "caption": "记录两次核验：源端已拒绝，以及检索和缓存均不再展示。",
+        "after": "设计：把撤权做成可观察的发布链路",
+        "steps": [
+          {
+            "label": "源端撤回",
+            "detail": "记来源及变更；对需要立即生效的私有内容先拒绝未知状态。",
+            "warn": true
+          },
+          {
+            "label": "更新派生状态",
+            "detail": "同步索引权限，核对包含该来源的预览和缓存。"
+          },
+          {
+            "label": "复核生效",
+            "detail": "用允许与不允许的两类测试账号分别验证。"
+          }
+        ]
+      }
+    ]
+  }
+}

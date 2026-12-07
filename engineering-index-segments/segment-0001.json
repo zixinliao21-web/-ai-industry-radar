@@ -50,6 +50,13 @@
       "date": "2026-12-06",
       "grade": "A",
       "topic": "evaluation-reliability"
+    },
+    {
+      "id": "2026-12-07-agent-retrieval-revocation-freshness",
+      "title": "文档权限撤了，Agent 为什么还能引用？权限变化也要进索引验收",
+      "date": "2026-12-07",
+      "grade": "A",
+      "topic": "knowledge-data"
     }
   ]
 }
