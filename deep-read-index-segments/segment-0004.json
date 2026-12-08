@@ -164,6 +164,32 @@
         "type": "free"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-030",
+      "added_date": "2026-12-08",
+      "title": "Adopting Artificial Intelligence: From technological promise to economic gains",
+      "author": [
+        "OECD"
+      ],
+      "publication": "OECD Economic Outlook, Volume 2026 Issue 2",
+      "institution": "OECD",
+      "source_type": "research_report",
+      "source_url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
+      "original_publish_date": "2026-12-04",
+      "estimated_reading_time": "约 25–35 分钟（精读估计）",
+      "topic": "AI 采用与生产率",
+      "themes": [
+        "AI Adoption",
+        "Productivity",
+        "Organizational Change",
+        "Workflow",
+        "跨国调查"
+      ],
+      "access": {
+        "type": "free"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
