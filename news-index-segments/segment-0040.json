@@ -65,6 +65,21 @@
       ],
       "deck": "野村综合研究所把五类间接采购流程、约 90 项交付材料和 60 多个配置领域的默认值做成 Coupa 实施包。对小团队，值得复用的是可明确报价和验收的业务范围，以及超出范围时由谁接手。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-08-A1",
+      "date": "2026-12-08",
+      "grade": "A",
+      "title": "供应链 Agent 承诺十个工作日上线，交付时钟从哪天开始？",
+      "themes": [
+        "Enterprise AI",
+        "Supply Chain",
+        "Time to Value",
+        "FDE Productization",
+        "Augment"
+      ],
+      "deck": "Augment 给首条工作流设了一个从具备上线条件开始计算的交付时限。报价时把准备期、上线期和首次可用结果分开算，才看得出怎样缩短客户的等待。",
+      "body_format": "article_text"
     }
   ]
 }
