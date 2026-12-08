@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "collection": "agent_engineering",
   "storage": "segmented_index",
-  "item_count": 8,
+  "item_count": 9,
   "segments": [
     {
       "id": "0001",
       "path": "engineering-index-segments/segment-0001.json",
-      "count": 8,
+      "count": 9,
       "sealed": false
     }
   ],
-  "updated_at": "2026-12-07T01:58:59.489Z"
+  "updated_at": "2026-12-08T02:02:36.729Z"
 }

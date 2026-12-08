@@ -57,6 +57,13 @@
       "date": "2026-12-07",
       "grade": "A",
       "topic": "knowledge-data"
+    },
+    {
+      "id": "2026-12-08-agent-price-effective-period",
+      "title": "Agent 查到了两份价格，哪份算数？先让规则的有效期不能重叠",
+      "date": "2026-12-08",
+      "grade": "A",
+      "topic": "knowledge-data"
     }
   ]
 }
