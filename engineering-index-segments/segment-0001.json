@@ -64,6 +64,13 @@
       "date": "2026-12-08",
       "grade": "A",
       "topic": "knowledge-data"
+    },
+    {
+      "id": "2026-12-09-agent-not-valid-constraint",
+      "title": "旧订单还有孤儿引用，怎样先阻止 Agent 写出新的坏记录？",
+      "date": "2026-12-09",
+      "grade": "A",
+      "topic": "knowledge-data"
     }
   ]
 }
