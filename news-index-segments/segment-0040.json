@@ -80,6 +80,21 @@
       ],
       "deck": "Augment 给首条工作流设了一个从具备上线条件开始计算的交付时限。报价时把准备期、上线期和首次可用结果分开算，才看得出怎样缩短客户的等待。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-09-A1",
+      "date": "2026-12-09",
+      "grade": "B",
+      "title": "异常订单不用等 38 小时才被看见，物流 Agent 该按什么交付？",
+      "themes": [
+        "Enterprise AI",
+        "Logistics",
+        "Exception Routing",
+        "Workflow Ownership",
+        "Delivery Economics"
+      ],
+      "deck": "C.H. Robinson 披露，异常订单过去平均在队列等待 38 小时，现在系统能在一分钟内识别并分派。应先验收谁接到了异常、何时闭环，而不是把识别速度当成处理速度。",
+      "body_format": "article_text"
     }
   ]
 }
