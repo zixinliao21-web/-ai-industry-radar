@@ -71,6 +71,13 @@
       "date": "2026-12-09",
       "grade": "A",
       "topic": "knowledge-data"
+    },
+    {
+      "id": "2026-12-10-agent-conditional-artifact-create",
+      "title": "两个 Agent 同时提交同一个文件，怎样让后到的那份不能盖掉原件？",
+      "date": "2026-12-10",
+      "grade": "A",
+      "topic": "architecture"
     }
   ]
 }

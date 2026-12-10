@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-10-agent-conditional-artifact-create",
+  "date": "2026-12-10",
+  "title": "两个 Agent 同时提交同一个文件，怎样让后到的那份不能盖掉原件？",
+  "grade": "A",
+  "topic": "architecture",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 82,
+    "impact": 21,
+    "evidence": 20,
+    "mechanism": 18,
+    "applicability": 13,
+    "tradeoffs": 8,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "Amazon S3 User Guide｜Conditional writes",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html"
+    },
+    {
+      "title": "RFC 9110｜If-None-Match",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110#section-13.1.2"
+    }
+  ],
+  "article_text": "# 两个 Agent 同时提交同一个文件，怎样让后到的那份不能盖掉原件？\n\n## 工程问题\n\n一个工作流冻结了客户已读的报价附件，之后后台重试；另一个 Worker 也把生成结果交到同一个路径。两个 Worker 都先查了“没有文件”，然后各自上传。如果最后一个上传覆盖前一个，客户看过的版本与系统记录的版本可能不再一致。这是并发竞态，不是提示词问题。这里用虚构的报价附件举例，不操作真实业务数据。\n\n## 证据：创建前置条件要在写入处检查\n\nRFC 9110 说明，If-None-Match 可以让状态变更在目标已有表示时不执行，星号可用于防止把自己以为不存在的对象意外更新。[2] S3 文档明确支持对相应写入 API 使用 If-None-Match: *；对同一个不存在的键并发条件写入，通常只有首个完成者成功，其余收到 412。版本化存储只检查当前版本；若有并发删除等情形，也可能遇到 409 等结果，应遵从具体 API 语义。两个独立步骤“读不存在，再无条件写”无法给出相同保证。[1]\n\n## 设计：有对象不等于我的任务成功了\n\n把逻辑产物身份和任务重试身份分开。稳定的产物键可以绑定业务操作和版本，重新审定过的新版本使用新键，不能覆盖旧的审定件。执行者可以记录预期内容摘要和必要元数据。写入成功才记录新对象的回执；前置条件失败时，先读回现有记录并独立核对预期身份和内容。相同且可核验时，才能把它当作已完成的重试；不同就保留冲突，要求人工裁决。权限不足或回执缺失也不是重传覆盖的理由。\n\n如果团队同时需要一个叫“当前报价”的可变入口，可以让入口指向不可变附件，并以独立事务或版本条件更新指针。条件创建只保护单个对象键，不能证明指针、数据库和外部通知一起成交，也不能让模型决定哪份报价已经审定。重复通知仍要有独立控制。\n\n## 验收与适用边界\n\n在隔离环境模拟两个 Worker 同时上传同名不同内容：检查保留下来的对象与审定身份，并确认后到的任务进入冲突而不是成功。再模拟网络中断后同内容重试，以及现有对象无法读取时保留未知。对版本化桶测试删除标记及恢复策略；不能把条件创建当成永久留存。若确有禁止删除或覆盖的合规要求，还需单独设计权限与保留策略。测试并未在生产执行；这项证据是协议和产品文档，不是全链路恰好一次的实测。\n\n## 结论\n\n自动化应该先回答“这个键已存在时怎么办”，再写出上传工具。将拒绝、回查和冲突视为业务结果，才能让下一步审批和发送用到已经冻结的文件，而不是最后一次上传的文件。\n\n[1] [AWS：How to prevent object overwrites with conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)。  \n[2] [RFC 9110 §13.1.2：If-None-Match](https://datatracker.ietf.org/doc/html/rfc9110#section-13.1.2)。"
+}
