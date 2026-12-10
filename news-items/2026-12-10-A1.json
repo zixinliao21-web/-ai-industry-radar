@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-10-A1",
+  "date": "2026-12-10",
+  "title": "IBM 和 AWS 要卖认证 Agent，客户该要求认证哪一步？",
+  "grade": "B",
+  "themes": [
+    "Enterprise AI",
+    "Agent Assurance",
+    "AWS Marketplace",
+    "FDE Productization",
+    "Procurement"
+  ],
+  "deck": "IBM 与 AWS 宣布面向行业构建 IBM 认证的 Agent，并计划通过 AWS Marketplace 提供。部署之前，客户应把供应商认证、内部权限和本地业务验收分别写入采购条款。",
+  "body_format": "article_text",
+  "sources": [
+    {
+      "title": "IBM Newsroom｜IBM and AWS Launch New Transformation Group",
+      "date": "2026-12-09",
+      "url": "https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks"
+    }
+  ],
+  "article_text": "# IBM 和 AWS 要卖认证 Agent，客户该要求认证哪一步？\n\n一个面向物流的 Agent 在供应商环境里通过上线检查，却不能接进客户的仓库。客户这边，把已预约的卸货窗口改掉要先得到仓库确认；供应商的演示里，改时间只是更新一条日历记录。两个流程看上去只差一个字段，真正不同的是执行权。这是虚构的例子，也是企业购买“认证 Agent”应先问清楚的事。\n\n## 事实：合作把认证和采购放进同一个入口\n\nIBM 与 AWS 在 12 月 9 日宣布成立协作组。IBM Consulting 计划构建、训练并认证面向特定行业的 Agent，结合自身咨询资产和 AWS 服务，并通过 AWS Marketplace 提供 IBM 认证的 Agent。公告把可治理、可审计的行动列为设计目标。[1] 这里的“认证”归属于 IBM 的计划，并非公告证明了独立第三方认证，不等于某个客户可以直接启用写入。公开信息未给出完整的验收协议、各产品实际上架日期或跨客户交付工时。\n\n## 推论：采购合同里应有三张互不替代的清单\n\n第一张是供应商证明：适用业务范围，测过的失败场景，报告对应的模型、数据和工具版本。第二张是客户授权：从哪套系统读、由谁批准哪次写入、外部动作发生后如何查回执。第三张是现场验收：同一规格在客户数据上能否被正确识别，改价或改期是否经过该岗位确认，掉电重试是否重复写单。市场渠道可以降低找到方案的成本，三张清单至少要有人逐项签收。\n\n以供应商寄来的旧价单为例，识别出价格并不能保证它仍有效。验收不仅要测对一张干净的表，还要放入一张已失效价单、一条缺失客户身份的邮件和一条有冲突审批的改期请求。至少要能验证三种停止：来源不清就不写，授权不足就不执行，已执行但回执不明就先查账。这些是客户建议，不是公告声称其产品已有的能力。\n\n## 可核验的商业信号\n\n对交付团队，值得复用的不只是提示词，而是同一套失败样例和审批协议。可以把账分成两块：每个新客户都能复用的测试和组件，以及本次才需要的主数据核实、权限配置和例外梳理。如果每接一家都要重做第二部分，哪怕市场上购买很顺，收入仍可能由实施工时驱动。先在两个同类客户保留同口径记录，再判断哪些能力真能标准化。\n\n## 局限与讨论\n\n这次合作是采购与交付方式的信号，不是销售规模、交付毛利或客户留存的证据。若供应商能给出完整的测试范围，也仍要问：哪一条失败会自动禁止上线，哪一条必须由客户签字确认？答不出来时，应先买一次边界明确的验收，不宜先买自动执行的承诺。\n\n[1] [IBM，2026-12-09 公告](https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks)。"
+}

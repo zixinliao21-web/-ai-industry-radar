@@ -95,6 +95,21 @@
       ],
       "deck": "C.H. Robinson 披露，异常订单过去平均在队列等待 38 小时，现在系统能在一分钟内识别并分派。应先验收谁接到了异常、何时闭环，而不是把识别速度当成处理速度。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-10-A1",
+      "date": "2026-12-10",
+      "grade": "B",
+      "title": "IBM 和 AWS 要卖认证 Agent，客户该要求认证哪一步？",
+      "themes": [
+        "Enterprise AI",
+        "Agent Assurance",
+        "AWS Marketplace",
+        "FDE Productization",
+        "Procurement"
+      ],
+      "deck": "IBM 与 AWS 宣布面向行业构建 IBM 认证的 Agent，并计划通过 AWS Marketplace 提供。部署之前，客户应把供应商认证、内部权限和本地业务验收分别写入采购条款。",
+      "body_format": "article_text"
     }
   ]
 }
