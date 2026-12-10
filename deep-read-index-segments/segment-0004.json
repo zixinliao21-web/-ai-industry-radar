@@ -190,6 +190,35 @@
         "type": "free"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-031",
+      "added_date": "2026-12-10",
+      "title": "Shifting Work Patterns with Generative AI",
+      "author": [
+        "Eleanor W. Dillon",
+        "Sonia Jaffe",
+        "Nicole Immorlica",
+        "Christopher T. Stanton"
+      ],
+      "publication": "NBER Working Paper No. 33795",
+      "institution": "National Bureau of Economic Research（NBER）",
+      "source_type": "working_paper",
+      "source_url": "https://www.nber.org/papers/w33795",
+      "original_publish_date": "2025-05-09",
+      "estimated_reading_time": "约 25–35 分钟（精读估计）",
+      "topic": "组织效率与实地实验",
+      "themes": [
+        "Generative AI",
+        "Field Experiment",
+        "Work Patterns",
+        "Collaboration",
+        "Measurement"
+      ],
+      "access": {
+        "type": "free"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
