@@ -110,6 +110,21 @@
       ],
       "deck": "IBM 与 AWS 宣布面向行业构建 IBM 认证的 Agent，并计划通过 AWS Marketplace 提供。部署之前，客户应把供应商认证、内部权限和本地业务验收分别写入采购条款。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-11-A1",
+      "date": "2026-12-11",
+      "grade": "B",
+      "title": "实时翻译接进客服，值钱的可能是高峰时不用再多备一组人",
+      "themes": [
+        "Enterprise AI",
+        "Customer Service",
+        "Voice Translation",
+        "BPO",
+        "Labor Pooling"
+      ],
+      "deck": "TaskUs 和 DeepL 正测试让真人坐席跨语言服务。判断价值不只看翻得快不快，要看班次能否共享，以及转接、复核和重复来电会不会吃掉节省。",
+      "body_format": "article_text"
     }
   ]
 }
