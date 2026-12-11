@@ -78,6 +78,13 @@
       "date": "2026-12-10",
       "grade": "A",
       "topic": "architecture"
+    },
+    {
+      "id": "2026-12-11-agent-tenant-queue-fairness",
+      "title": "一个客户的长任务拖慢所有人，Agent 队列该按谁来排？",
+      "date": "2026-12-11",
+      "grade": "A",
+      "topic": "infrastructure"
     }
   ]
 }

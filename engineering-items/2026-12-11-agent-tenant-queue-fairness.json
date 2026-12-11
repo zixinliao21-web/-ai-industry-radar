@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-11-agent-tenant-queue-fairness",
+  "date": "2026-12-11",
+  "title": "一个客户的长任务拖慢所有人，Agent 队列该按谁来排？",
+  "grade": "A",
+  "topic": "infrastructure",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 82,
+    "impact": 22,
+    "evidence": 20,
+    "mechanism": 18,
+    "applicability": 12,
+    "tradeoffs": 8,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "Amazon SQS｜How fair queues work",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues-detailed.html"
+    },
+    {
+      "title": "Amazon SQS FAQ｜Fair queues",
+      "url": "https://aws.amazon.com/sqs/faqs/"
+    }
+  ],
+  "article_text": "# 一个客户的长任务拖慢所有人，Agent 队列该按谁来排？\n\n## 工程问题\n\n两家客户共用一套 Agent Worker。甲一次提交几百条历史订单解析，乙只要查一条订单进度。全队列的每分钟完成量看起来正常，乙却一直等不到开始。这是虚构场景。问题往往不是所有 Worker 都不够快，而是某一组任务占用了大部分已经接手的处理能力。\n\n## 技术机制与证据\n\nAWS 文档把 Amazon SQS fair queues 描述为 standard queues 的扩展。消息上的 MessageGroupId 标识租户。系统根据在处理中占比和处理时间等信号发现某一组占用过多时，可以优先交付其他组的消息；被判为大量占用的一组不会因该机制被丢弃或限流，空闲时仍可继续处理。没有 MessageGroupId 的消息被各自视为不同组。文档也提醒，若消费者同时处理的数量很低，检测条件未必充分发挥作用。[1][2]\n\n这不是 FIFO 顺序、不代表硬配额，也不能抢占已经执行的长任务。如果数据库连接池或某个外部模型耗尽额度，排队分配变公平并不自动解除共享依赖瓶颈。选用这项机制前要问：请求是没被派发，还是已经开始、卡在别处？\n\n## 系统边界\n\n组标识应来自服务端核验后的实际业务租户，不由模型或请求直接猜。按租户记录提交、开始、结束三个时间点，并核对是否拿到可信终态，加上结果分类。分别看等待、执行和未完成；只报被 Worker 取走的任务，会漏掉被饿住的样本。诸如“全量导入”和“查一条”仍可按交互时限分开设计，但同一份操作如果要求顺序，一般应由业务状态检查或适用的顺序机制保护，不能拿公平队列替代。\n\n极端大户需要可预期的硬上限，就另设租户预算或受控并发。必须隔离交互与离线批次时，可用单独容量，而不是承诺共享队列解决所有问题。小规模项目也可先用有界批次和按租户的等待监控验证症状，不必立刻迁移调度平台。\n\n## 验收方案\n\n在隔离环境固定 Worker 数量与任务处理代价，造一个租户突发重任务，另一租户持续低频小任务。进行无分组和正确分组的可比试验，记低频任务的等待分位数、重租户清空时间、充分负载下的吞吐、从接收起的超时与失败占比。再把故障移到共享数据库：若等待下降、提交仍超时，就知道瓶颈不全在队列。也要测恢复后重租户是否能完成，避免把问题从一个无声队列移给另一个。本文依据官方机制说明，未做生产压测。\n\n## 结论\n\n不要拿总吞吐替代客户可感知的等待。先让日志能回答“谁在等，等在哪一段”，再选择公平交付、容量隔离或上游限流。区别清楚以后，才有依据为某一类真实请求承诺时限。\n\n[1] [Amazon SQS：How fair queues work](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues-detailed.html)。  \n[2] [Amazon SQS FAQs](https://aws.amazon.com/sqs/faqs/)。"
+}
