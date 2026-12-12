@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-12-A1",
+  "date": "2026-12-12",
+  "grade": "B",
+  "title": "约 500 个网点加入 ServiceTitan Max，为什么先看排班容量而不是 AI 使用量？",
+  "themes": [
+    "Enterprise AI",
+    "Field Service",
+    "Scheduling",
+    "Vertical Software"
+  ],
+  "deck": "财报里的加入网点数不是自动派单效果。现场服务 AI 能否兑现预约，取决于接单和派工是否使用同一套可信容量。",
+  "body_format": "article_text",
+  "sources": [
+    {
+      "title": "ServiceTitan｜FY2027 Q3 财报",
+      "date": "2026-12-03",
+      "url": "https://investors.servicetitan.com/news-releases/news-release-details/servicetitan-announces-fiscal-third-quarter-financial-results-0"
+    },
+    {
+      "title": "ServiceTitan｜Max 跨功能工作流指南",
+      "date": "2026-12-02",
+      "url": "https://help.servicetitan.com/residential-s-r/docs/servicetitan-max-cross-feature-workflow-reference-guide"
+    },
+    {
+      "title": "ServiceTitan｜设置排班容量和可用性",
+      "date": "2026-11-23",
+      "url": "https://help.servicetitan.com/residential-s-r/docs/set-up-capacity-and-availability-with-scheduling-pro-in-servicetitan-max"
+    }
+  ],
+  "article_text": "# 约 500 个网点加入 ServiceTitan Max，为什么先看排班容量而不是 AI 使用量？\n\n暖通维修公司的客服看见周五下午有空档，向客户承诺上门。派工员接过单才发现，那一格虽然空，但会修这台设备的技师已经排满。这个虚构场景里，电话 AI 越擅长接单，越可能把错误承诺放大。决定产能的不是空白格子，而是这段时间能不能派出符合条件的人。\n\n## 事实｜约 500 个是加入网点，不是自动化验收结果\n\nServiceTitan 在[财报](https://investors.servicetitan.com/news-releases/news-release-details/servicetitan-announces-fiscal-third-quarter-financial-results-0)里说，截至 2026 年 10 月 31 日季度末，约 500 个网点加入 Max，并预计财年末接近 800 个。前者是公司披露的期末数，后者是预期。网点不是客户公司数，也不是每周实际用自动派工的网点。财报没有给出从加入到使用各模块的漏斗，更没有把 Max 单独的收入或现场履约改进拆出来。\n\n[跨功能指南](https://help.servicetitan.com/residential-s-r/docs/servicetitan-max-cross-feature-workflow-reference-guide)给了另一个更有用的观察口：营销、客服路由、排班容量和派工建议使用同一个客户记录及业务数据。[容量配置文档](https://help.servicetitan.com/residential-s-r/docs/set-up-capacity-and-availability-with-scheduling-pro-in-servicetitan-max)单独讲了排班容量如何与自动指派、来电预约衔接。这些是供应商公开的产品设计，不是独立的效果评估。\n\n## 推断｜最难搬走的东西可能不是接线模型，而是承诺之前的规则\n\n单独买一个接线助手，可以让更多电话有人接。但它若只交付一段摘要，店里还要再次问：哪个网点负责？什么技能能做？预约承诺需要谁确认？如果这些问题每天都要人摆平，客户买到的是一个更快的入口，不一定是一套更能兑现的服务流程。\n\n把预约和派工连起来也有代价。旧系统里的时段可能是粗粒度的，临时请假不一定及时入表，跨区域通勤又会占掉一部分纸面产能。共享记录减少了重复录入，不能替代门店维护它。更不能因为平台建议某人出工，就把未经确认的安排当成已经兑现。\n\n## 做什么｜拿一次最容易反悔的预约验收\n\n别先问有多少通电话经过 AI。选一种要特定技师、但需求重复出现的工单，抽同一批真实而脱敏的预约，分别看：接线时建议的时段；派工员能否不改约地分配；客户最终是否在承诺时段获得服务。把事后补电话、改约、人工兜底分别计数。按网点比较时保留工单难度和旺季变化，别把新接入网点与成熟网点的原始差异算成 AI 效果。\n\n采购也可以据此拆预算：接听不足且后端已有可信排班时，独立入口可能够用；承诺频繁改口时，先把容量口径、责任人和例外接手方式弄清楚。约 500 个网点说明值得跟踪供应商扩张；下一条更有价值的证据，是网点激活之后，多少预约第一次说对就能做对。"
+}

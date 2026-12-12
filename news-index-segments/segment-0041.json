@@ -1,0 +1,20 @@
+{
+  "schema_version": "3.0",
+  "segment": "0041",
+  "items": [
+    {
+      "id": "2026-12-12-A1",
+      "date": "2026-12-12",
+      "grade": "B",
+      "title": "约 500 个网点加入 ServiceTitan Max，为什么先看排班容量而不是 AI 使用量？",
+      "themes": [
+        "Enterprise AI",
+        "Field Service",
+        "Scheduling",
+        "Vertical Software"
+      ],
+      "deck": "财报里的加入网点数不是自动派单效果。现场服务 AI 能否兑现预约，取决于接单和派工是否使用同一套可信容量。",
+      "body_format": "article_text"
+    }
+  ]
+}
