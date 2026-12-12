@@ -219,6 +219,33 @@
         "type": "free"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-032",
+      "added_date": "2026-12-12",
+      "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
+      "author": [
+        "Shakked Noy",
+        "Whitney Zhang"
+      ],
+      "publication": "Science 381(6654), 187–192",
+      "institution": "Massachusetts Institute of Technology（作者机构）",
+      "source_type": "research_paper",
+      "source_url": "https://doi.org/10.1126/science.adh2586",
+      "original_publish_date": "2023-07-13",
+      "estimated_reading_time": "约 20–30 分钟（精读估计）",
+      "topic": "专业写作与实验测量",
+      "themes": [
+        "Field Experiment",
+        "Professional Writing",
+        "Task Productivity",
+        "Quality Review"
+      ],
+      "access": {
+        "type": "paywalled",
+        "note": "最终发表摘要公开；MIT 作者工作稿公开，口径与发表稿可能不同。"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
