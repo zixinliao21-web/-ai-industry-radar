@@ -85,6 +85,13 @@
       "date": "2026-12-11",
       "grade": "A",
       "topic": "infrastructure"
+    },
+    {
+      "id": "2026-12-12-agent-queue-dedup-boundary",
+      "title": "队列拒绝了重名任务，为什么 Agent 还是可能重复发确认函？",
+      "date": "2026-12-12",
+      "grade": "A",
+      "topic": "evaluation-reliability"
     }
   ]
 }
