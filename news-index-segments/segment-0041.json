@@ -15,6 +15,20 @@
       ],
       "deck": "财报里的加入网点数不是自动派单效果。现场服务 AI 能否兑现预约，取决于接单和派工是否使用同一套可信容量。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-13-A1",
+      "date": "2026-12-13",
+      "grade": "A",
+      "title": "Salesforce 一季记了 72 亿次 Agent 工作，买方为什么还得自己定义「做完」？",
+      "themes": [
+        "Enterprise AI",
+        "Agentforce",
+        "AI Economics",
+        "Outcome Measurement"
+      ],
+      "deck": "财报把 Agent 工作拆成可计数的单位，但单位的范围会变。合同验收应另设业务分母，区分做过动作和解决事务。",
+      "body_format": "article_text"
     }
   ]
 }
