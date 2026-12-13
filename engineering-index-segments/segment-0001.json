@@ -92,6 +92,13 @@
       "date": "2026-12-12",
       "grade": "A",
       "topic": "evaluation-reliability"
+    },
+    {
+      "id": "2026-12-13-agent-retry-whole-transaction",
+      "title": "数据库让 Agent 重试，为什么不能只重放最后一句 SQL？",
+      "date": "2026-12-13",
+      "grade": "A",
+      "topic": "evaluation-reliability"
     }
   ]
 }
