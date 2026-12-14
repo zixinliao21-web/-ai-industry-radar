@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-14-agent-workflow-replay-compatibility",
+  "date": "2026-12-14",
+  "title": "Agent 升级后，为什么昨天还在等审批的流程不能直接跑新代码？",
+  "grade": "A",
+  "topic": "development",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 83,
+    "impact": 22,
+    "evidence": 20,
+    "mechanism": 19,
+    "applicability": 12,
+    "tradeoffs": 8,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "Temporal｜Python Workflow Versioning",
+      "url": "https://docs.temporal.io/develop/python/workflows/versioning"
+    },
+    {
+      "title": "Temporal｜Workflow Definition and Deterministic Constraints",
+      "url": "https://docs.temporal.io/workflow-definition"
+    }
+  ],
+  "article_text": "# Agent 升级后，为什么昨天还在等审批的流程不能直接跑新代码？\n\n## 工程问题\n\n一个虚构的采购 Agent 昨天已经发起审批，等待负责人回复。今天团队上线新版本，在等待前多加了一步校验。新请求从头跑得通，旧请求恢复时却卡在回放。升级代码看起来只是插入一步，实际改变了这条旧流程已经走过的路。\n\n## 证据与机制｜历史不是给新流程重新做决定的输入\n\n[Temporal 的 Workflow Definition 文档](https://docs.temporal.io/workflow-definition)说明，工作流代码在重建状态时，需要产生与已有事件历史相容的命令序列；不相容会导致非确定性错误。Activity 的执行在工作流回放路径之外。已经记录的 Activity 结果在工作流回放中来自历史，不应重新调用模型来「还原」原来的答案；Activity 自身的重试和外部副作用仍是另一层问题。\n\n[Python 版本管理文档](https://docs.temporal.io/develop/python/workflows/versioning)给出两类做法。可以把运行中的流程固定到与其兼容的 worker 版本，保留旧版执行能力；也可以用 SDK 的 patch 标记为新旧流程保留不同命令路径，再按文档规定分步淘汰旧分支。一个普通的远程开关若只读取今天的值，并不会替老历史记住昨天的选择。\n\n## 取舍｜兼容性和授权是两道门\n\n代码能回放，不代表旧审批继续有效。例如旧审批绑定的是金额和审批顺序，新的校验发现供应商主体变了，仍应暂停并由业务规则决定是否需要重新批准。反过来，不要为了尽快把旧实例切到新版，在恢复时把未授权的校验或写入当成历史中已经发生。工作流版本负责「怎么安全接上」，业务版本负责「现在是否还有资格往下走」。\n\n固定旧 worker 比在每条流程里增加兼容分支更直接，但长等待会拖长旧版本运维期；patch 让单套代码继续服务旧历史，但增加审查和后续清理成本。需要立即停止旧业务路径时，先决定哪些实例要排空、哪些需要暂停并由人迁移，而不是假设重新部署就是迁移。\n\n## 怎么验\n\n上线前在隔离环境回放三类经过脱敏或人工构造的历史：等待批准前、等待批准后、已经提交过外部请求。用候选代码验证是否能重建状态，并检查下一条命令属于预期版本。再新提交一条请求，确认新版校验只在设计的时点执行。预发布模拟里让 worker 在等待时退出再恢复，记录是否出现重复请求，及何时允许退役旧 worker。不要仅以新请求成功或回放不报错代替业务结果对账。\n\n## 适用边界\n\n这是 Temporal 的具体回放语义与版本机制，不是所有工作流引擎的内部实现，也不是任何真实订单系统的测试报告。如果系统只按数据库里的显式状态续跑，采用的可能是状态迁移与版本转换，验收问题仍然相同：旧实例已做过什么，新代码还能识别它，谁有权让它走下一步。"
+}

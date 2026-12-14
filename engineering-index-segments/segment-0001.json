@@ -99,6 +99,13 @@
       "date": "2026-12-13",
       "grade": "A",
       "topic": "evaluation-reliability"
+    },
+    {
+      "id": "2026-12-14-agent-workflow-replay-compatibility",
+      "title": "Agent 升级后，为什么昨天还在等审批的流程不能直接跑新代码？",
+      "date": "2026-12-14",
+      "grade": "A",
+      "topic": "development"
     }
   ]
 }
