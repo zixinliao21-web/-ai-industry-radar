@@ -29,6 +29,21 @@
       ],
       "deck": "财报把 Agent 工作拆成可计数的单位，但单位的范围会变。合同验收应另设业务分母，区分做过动作和解决事务。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-14-A1",
+      "date": "2026-12-14",
+      "grade": "B",
+      "title": "同一款 Agent，为什么大客户和小客户不能按同一种方式交付？",
+      "themes": [
+        "Enterprise AI",
+        "Vertical SaaS",
+        "FDE",
+        "Delivery Economics",
+        "Japan"
+      ],
+      "deck": "日本服务平台 Coconala 把面向小企业的标准软件和大客户的现场实施分开。已有渠道能让产品更快见到买家，却省不了部署和售后的工时。",
+      "body_format": "article_text"
     }
   ]
 }
