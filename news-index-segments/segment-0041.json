@@ -44,6 +44,21 @@
       ],
       "deck": "日本服务平台 Coconala 把面向小企业的标准软件和大客户的现场实施分开。已有渠道能让产品更快见到买家，却省不了部署和售后的工时。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-15-A1",
+      "date": "2026-12-15",
+      "grade": "A",
+      "title": "行业模板能装上，为什么企业还要自己确认指标口径？",
+      "themes": [
+        "Enterprise AI",
+        "Ontology",
+        "Financial Services",
+        "FDE",
+        "Semantic Layer"
+      ],
+      "deck": "Databricks 把金融指标的行业骨架做成可安装产品，但映射到哪张表、按哪版口径算，仍需买方确认。能否把这些确认变成下次可复用的资产，比安装速度更值得看。",
+      "body_format": "article_text"
     }
   ]
 }

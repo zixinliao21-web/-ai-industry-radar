@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-15-A1",
+  "date": "2026-12-15",
+  "title": "行业模板能装上，为什么企业还要自己确认指标口径？",
+  "grade": "A",
+  "themes": [
+    "Enterprise AI",
+    "Ontology",
+    "Financial Services",
+    "FDE",
+    "Semantic Layer"
+  ],
+  "deck": "Databricks 把金融指标的行业骨架做成可安装产品，但映射到哪张表、按哪版口径算，仍需买方确认。能否把这些确认变成下次可复用的资产，比安装速度更值得看。",
+  "body_format": "article_text",
+  "sources": [
+    {
+      "title": "Databricks｜Genie for Financial Services 公告",
+      "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Databricks｜金融服务产品说明",
+      "url": "https://www.databricks.com/product/genie/financial-services"
+    },
+    {
+      "title": "Databricks｜技术发布说明",
+      "url": "https://docs.databricks.com/aws/en/ai-bi/release-notes/2026",
+      "date": "2026-12-10"
+    }
+  ],
+  "article_text": "# 行业模板能装上，为什么企业还要自己确认指标口径？\n\n## 发生了什么\n\nDatabricks 12 月 10 日发布 Genie for Financial Services，首批覆盖信用风险、财务与资金、反洗钱、承保与精算、投资研究五类领域。它卖的不只是一个能问财务问题的聊天框。[产品说明](https://www.databricks.com/product/genie/financial-services)描述了一个可安装的起点：自带行业概念、指标计算和参考问题，发现客户数据目录里的相关表，提出列映射，建立供 Agent 查询的指标视图并运行基准检查。随后，客户团队要审查这份映射。外部数据连接还能补充答案，但能否使用取决于许可。\n\n## 每家企业都绕不过的那张对照表\n\n假设两家贷款机构都想问「逾期余额是多少」。一家以账单到期日计算，另一家以宽限期结束日计算；已经转让的贷款是否还算在内，又取决于报表目的。这个例子不是 Databricks 客户案例。它说明了为什么一个通用指标名可以标准化，哪一列进入分母、月底用哪个快照、谁有权定口径却不能靠模型猜。问答没报错、数值看上去合理，恰好不是验收证据。\n\n把交付拆成两笔账更有用。第一笔是可复用的：领域定义、映射起点、测试问题和检查工具。第二笔是本地工作：数据缺项、规则例外、口径签认和权限审查。行业模板能减少从零建模，但并不能让第二笔工时凭空消失。不同客户的业务规则若没有共同基础，工程师仍可能在一家家重做；若审查成果能沉淀成版本化的映射、例外规则和回归数据，续期和扩站时才有机会复用，而不是反复购买同一段咨询。\n\n## 买方该怎么验\n\n别让厂商只用演示库回答一组预先写好的问题。拿一个已经关账的周期、两条有例外的指标，让业务负责人先写出预期值和排除理由。候选视图不仅要答对，还要能指回具体口径版本；故意换入一份过期或未批准的映射，系统应能拒用，而不是安静地给另一个值。再单独记录从首次连接到业务签认花了多少人时，以及下次同类上线能直接复用哪些检查项。安装耗时和签认耗时不要混算。\n\n## 对 VELNAR 的判断\n\n先做一个可签认的指标映射包，不急着做跨行业大词典。只有第二家客户能复用测试与交付方法、本地人工明显减少，才把它当成产品化证据。Databricks 的[发布公告](https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services)与[发布说明](https://docs.databricks.com/aws/en/ai-bi/release-notes/2026)证明了功能在售和由供应商披露的工作方式，不能据此推断银行普遍采用、达到某种准确率或供应商已兑现交付利润。"
+}
