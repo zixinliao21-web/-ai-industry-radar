@@ -1,0 +1,40 @@
+{
+  "schema_version": "3.0",
+  "segment": "0005",
+  "items": [
+    {
+      "id": "DR-2026-033",
+      "added_date": "2026-12-15",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
+      "author": [
+        "Fabrizio Dell’Acqua",
+        "Edward McFowland III",
+        "Ethan Mollick",
+        "Hila Lifshitz",
+        "Katherine C. Kellogg",
+        "Saran Rajendran",
+        "Lisa Krayer",
+        "François Candelon",
+        "Karim R. Lakhani"
+      ],
+      "publication": "Organization Science 37(2), 403–423",
+      "institution": "Harvard Business School 等（作者机构）",
+      "source_type": "research_paper",
+      "source_url": "https://pubsonline.informs.org/doi/10.1287/orsc.2025.21838",
+      "original_publish_date": "2026-03-11",
+      "estimated_reading_time": "约 30–40 分钟（精读估计）",
+      "topic": "知识工作中的 AI 能力边界",
+      "themes": [
+        "Field Experiment",
+        "Knowledge Work",
+        "Task Boundaries",
+        "Evaluation"
+      ],
+      "access": {
+        "type": "free",
+        "note": "出版社页面与 HBS 上的作者论文全文可读。"
+      },
+      "content_status": "published_verbatim"
+    }
+  ]
+}

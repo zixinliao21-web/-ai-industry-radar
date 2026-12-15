@@ -1,8 +1,8 @@
 {
   "schema_version": "3.0",
   "storage": "segmented_index",
-  "updated_at": "2026-12-12T02:09:40.740Z",
-  "item_count": 32,
+  "updated_at": "2026-12-15T02:09:41.527Z",
+  "item_count": 33,
   "segment_size": 8,
   "segments": [
     {
@@ -28,6 +28,12 @@
       "path": "deep-read-index-segments/segment-0004.json",
       "count": 8,
       "sealed": true
+    },
+    {
+      "id": "0005",
+      "path": "deep-read-index-segments/segment-0005.json",
+      "count": 1,
+      "sealed": false
     }
   ]
 }

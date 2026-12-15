@@ -1,0 +1,35 @@
+{
+  "id": "DR-2026-033",
+  "added_date": "2026-12-15",
+  "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
+  "author": [
+    "Fabrizio Dell’Acqua",
+    "Edward McFowland III",
+    "Ethan Mollick",
+    "Hila Lifshitz",
+    "Katherine C. Kellogg",
+    "Saran Rajendran",
+    "Lisa Krayer",
+    "François Candelon",
+    "Karim R. Lakhani"
+  ],
+  "publication": "Organization Science 37(2), 403–423",
+  "institution": "Harvard Business School 等（作者机构）",
+  "source_type": "research_paper",
+  "source_url": "https://pubsonline.informs.org/doi/10.1287/orsc.2025.21838",
+  "original_publish_date": "2026-03-11",
+  "estimated_reading_time": "约 30–40 分钟（精读估计）",
+  "topic": "知识工作中的 AI 能力边界",
+  "themes": [
+    "Field Experiment",
+    "Knowledge Work",
+    "Task Boundaries",
+    "Evaluation"
+  ],
+  "access": {
+    "type": "free",
+    "note": "出版社页面与 HBS 上的作者论文全文可读。"
+  },
+  "content_status": "published_verbatim",
+  "content_markdown": "# Weekly Deep Read｜同一批顾问用 AI，为什么有的任务做得更好，有的反而做错？\n\n**原文：** Dell’Acqua 等，[Organization Science 正式发表版](https://pubsonline.informs.org/doi/10.1287/orsc.2025.21838)，2026 年 3 月线上发表；[HBS 公开全文](https://www.hbs.edu/ris/Publication%20Files/dell-acqua-et-al-2026-navigating-the-jagged-technological-frontier_5c589c8c-fbb5-458f-b285-c944746cd717.pdf)。建议先读实验设计和图 5，再回头看论文怎样界定不同任务。不要把两个任务的平均结果合成一条「AI 提高生产率」的口号。\n\n## 一、两类任务不是同一把尺子\n\n研究是预注册的现场实验，包含 758 位 BCG 顾问，这个数是全研究的参与规模，不是图 5 每组的样本量。研究人员选了模型当时较擅长的一组知识工作，以及一项故意置于其能力边界外的管理任务。前者可以同时考查完成数量、速度和交付质量。后者要求把访谈与财务数据放在一起，针对具体品牌向负责人提出建议，衡量的是有没有给出正确的核心推荐。一个人可以写出结构工整的备忘录，同时在这项指标上得零。\n\n## 二、正确率的跌幅从哪里来\n\n正文图 5 报告，边界外任务的对照组正确率为 84.5%，只用 GPT 的一组为 70.6%，另一个使用 GPT 并获得使用说明的组为 60.0%。正文把两个 AI 条件合看，约低 19 个百分点。这里采用正文和图表说明的**百分点**口径，不把它写成相对跌幅，也不把两种干预之间的差异当成「培训有害」的普遍因果结论。与其背一个总体数字，不如看清楚：一旦错误发生在最终推荐，前面的文案再好也不能冲抵。\n\n反过来，边界内的任务确实获得益处。两件事并不矛盾。不同任务依赖的信息、可核实性和错误成本不同，人对错误的识别能力也不同。同一份项目里，整理材料、计算规则、识别反例、批准不可逆动作可以各自位于很不同的边界。实验用的是当时的模型和选定咨询任务，不能用来给当前模型的所有行业工作画一条固定线。\n\n## 三、把图 5 变成自己的验收设计\n\n用一个可去标识的报价场景做双轨测试。第一轨给出完整有效的已审价目表和明确数量，测草稿从零到可发送的时间；第二轨把一条排除规则藏在相邻的证据里，但仍让负责审核的人能查到。两轨都先由业务人员写正解和拒绝条件，再比较无 AI 基线和有 AI 的流程。分别记核心事实正确率、人工纠错时间和未发现的关键错；不要只打语言流畅度。若草稿确实快但关键错误上升，先把 AI 留在整理、找证据和起草，不给它最终决定权。\n\n## 四、精读留下的问题\n\n我能否在交付前，用一份独立证据纠正看上去合理的错误推荐？如果能，最便宜的核对应放在哪里？如果不能，这个动作就不适合凭演示效果扩大授权。文章给我们的不是一个永远有效的模型分榜，而是一种把团队实际工作切开测量的方法。"
+}
