@@ -106,6 +106,13 @@
       "date": "2026-12-14",
       "grade": "A",
       "topic": "development"
+    },
+    {
+      "id": "2026-12-15-agent-expiry-not-storage-ttl",
+      "title": "审批已经过期，为什么 Agent 还能从数据库读到它？",
+      "date": "2026-12-15",
+      "grade": "A",
+      "topic": "architecture"
     }
   ]
 }

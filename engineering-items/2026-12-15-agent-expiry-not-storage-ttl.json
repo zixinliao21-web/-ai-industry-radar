@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-15-agent-expiry-not-storage-ttl",
+  "date": "2026-12-15",
+  "title": "审批已经过期，为什么 Agent 还能从数据库读到它？",
+  "grade": "A",
+  "topic": "architecture",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 84,
+    "impact": 23,
+    "evidence": 21,
+    "mechanism": 19,
+    "applicability": 12,
+    "tradeoffs": 7,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "AWS｜Working with expired items and TTL",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ttl-expired-items.html"
+    },
+    {
+      "title": "AWS｜Using TTL in DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+    }
+  ],
+  "article_text": "# 审批已经过期，为什么 Agent 还能从数据库读到它？\n\n## 工程问题\n\n假设某个库存 Agent 获批在上午 10 点前使用一份临时报价。任务排队到 10:01 才恢复。它从账本读到那条审批，看到记录还在，顺手继续执行。没有模型误判，也没有人改变业务规则；系统只是把「数据库还没清理」错当成「批准仍生效」。\n\n## 证据与机制｜过期和删除是两个事件\n\n[DynamoDB TTL 文档](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html)说明，达到 TTL 时间后，条目由服务异步删除，过期记录不会立刻消失。[过期条目指南](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ttl-expired-items.html)说明如何在查询中过滤仍留存的过期数据，也说明写入能附带条件。TTL 是清扫路径，不是执行授权路径。即便读到了当时最新的记录，也不能用「读得到」推出有效；读时过滤能减少误展示，却不能替代最终授权，因为读和写之间还会流逝时间。\n\n## 最小实现｜在承担后果的位置判定\n\n将审批业务截止时间建成单独字段，不用后台删除事件决定权限。执行器先按可信服务时钟判断是否还有时间，并在最终提交处把业务条件与状态变更放到同一个受控写入中：审批版本匹配、状态可用、截止时间尚未到，并同时登记执行结果或写入唯一执行意图。约定等于截止时间即失效。同一系统的批准对象和最终提交必须对时间与边界有相同解释；DynamoDB 条件表达式比较的是调用方提供的值，不会凭空替你取得当前业务时间。等待很久的任务要重读并重算，不能沿用入队那一秒的时间。\n\n如果真正的副作用是稍后调用外部服务，内部写入和外部接受不是一个原子动作。出站层应在发送前再次检查时效；若承诺是「第三方必须在截止前接受」，需要对方支持可验证期限，不能靠本地计时宣称严格保证。当发送结果未知时应先核对回执，再决定如何处理，不能拿新审批给一笔旧尝试盖章。\n\n## 验收与取舍\n\n测试至少覆盖三种互相独立的情况：过期但物理记录仍在、读时有效而提交前刚到边界、已提交但响应丢失后同一任务重试。前两种应拒绝产生新动作，第三种要区分已有结果与重新授权。模拟时控制服务时钟和时间边界即可，不必等数据库清扫。若运营要复盘拒绝，另存最小授权凭据和结果，明确其保留期限；别用一直保存完整报价和客户信息来弥补审计设计。\n\n## VELNAR 判断\n\n先把「能找到、业务仍有效、已执行」拆开，再决定要不要引入复杂的租约与续期系统。证据是存储服务的公开语义；报价审批是设计示例，不是生产节省或可靠性的实测数据。"
+}
