@@ -113,6 +113,13 @@
       "date": "2026-12-15",
       "grade": "A",
       "topic": "architecture"
+    },
+    {
+      "id": "2026-12-16-agent-callback-attempt-binding",
+      "title": "旧任务的回调晚到了，为什么不能拿它完成新一轮任务？",
+      "date": "2026-12-16",
+      "grade": "A",
+      "topic": "architecture"
     }
   ]
 }

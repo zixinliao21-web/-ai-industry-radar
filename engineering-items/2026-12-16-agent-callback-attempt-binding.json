@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-16-agent-callback-attempt-binding",
+  "date": "2026-12-16",
+  "title": "旧任务的回调晚到了，为什么不能拿它完成新一轮任务？",
+  "grade": "A",
+  "topic": "architecture",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 83,
+    "impact": 22,
+    "evidence": 20,
+    "mechanism": 20,
+    "applicability": 12,
+    "tradeoffs": 7,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "AWS Step Functions｜服务集成与回调令牌",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html"
+    },
+    {
+      "title": "AWS Step Functions｜Task 状态与超时",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-task.html"
+    }
+  ],
+  "article_text": "# 旧任务的回调晚到了，为什么不能拿它完成新一轮任务？\n\n## 工程问题\n\n一个采购流程把材料校验交给外部服务，等异步结果。第一次等超时，队列发起第二次校验，输入换成了修订后的材料。此时第一次回调姗姗来迟，结果是「符合」。如果接收方只按订单号找当前等待状态，就可能用旧材料的结果填上新一轮的格子。服务端甚至可能确实收到了真实回调，只是把它放错了地方。\n\n## 证据与机制\n\n[AWS Step Functions 的回调集成文档](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html)说明，等待回调的任务采用任务令牌，在该任务超时时生成新令牌；[Task 状态文档](https://docs.aws.amazon.com/step-functions/latest/dg/state-task.html)区分任务总体等待时间和心跳间隔，缺少有效心跳可让任务失败。心跳表示某次尝试还在跑，不表示材料通过，也不证明外部服务没有写入。将结果绑定到某次尝试，是工作流的关联机制；它与「同一个业务单号」的归属不是同一个概念。\n\n## 最小设计｜归属、尝试、授权分别判断\n\n内部保存业务操作 ID、尝试 ID 和输入版本。发起时将三者绑定，回调先校验调用者，按尝试定位并原子检查它仍是当前等待目标、输入版本没换、结果尚未被接收，然后只推进一次。旧尝试的回调保留最少量的诊断信息，但不能推进新尝试。对外令牌是敏感凭据，不写入普通日志。若外部回调不回显你的尝试号，可在发送时持久化外部请求 ID 与内部尝试的映射；不能唯一关联就保持待核对，不把最新记录当默认。\n\n## 发生超时，不等于外部没有完成\n\n如果外部动作只读，重试通常不会产生新的业务副作用；若是生成正式凭据、扣款或发信，超时则只是本地没收到确认。此时还需要独立于尝试 ID 的稳定业务幂等键，或按外部回执核对再决定是否重发。新令牌只能保护本地续跑，不能撤销第三方已经执行的动作。为每次重试换幂等键恰好可能制造重复。\n\n## 验收与取舍\n\n做三个顺序可控的用例：第一次超时、新输入入场、旧结果最后抵达；同一有效回调收到两次；第三方已完成但回执丢失。检查业务状态、结果归属和外部动作数，不只看执行引擎有没有异常。已有引擎可靠提供尝试级绑定时，复用它而不是再造一套调度；业务输入版本与外部动作对账仍由应用负责。本文依据是公开工作流语义，采购例子及验收方案不是生产效果报告。"
+}
