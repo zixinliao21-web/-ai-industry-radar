@@ -59,6 +59,20 @@
       ],
       "deck": "Databricks 把金融指标的行业骨架做成可安装产品，但映射到哪张表、按哪版口径算，仍需买方确认。能否把这些确认变成下次可复用的资产，比安装速度更值得看。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-16-A1",
+      "date": "2026-12-16",
+      "grade": "A",
+      "title": "找答案快了，机器就修得更快吗？EOS 的服务 Agent 应该怎样算账",
+      "themes": [
+        "Enterprise AI",
+        "Field Service",
+        "Industrial AI",
+        "Delivery Economics"
+      ],
+      "deck": "EOS 把 13 万多条历史服务记录和零件数据接进同一个助手。两万多次查询证明有人使用，但搜索时间的推算不能替代维修工单的回执。",
+      "body_format": "article_text"
     }
   ]
 }
