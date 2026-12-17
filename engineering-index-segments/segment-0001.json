@@ -120,6 +120,13 @@
       "date": "2026-12-16",
       "grade": "A",
       "topic": "architecture"
+    },
+    {
+      "id": "2026-12-17-agent-object-event-ordering",
+      "title": "更新和删除通知乱序到达，为什么搜索索引又出现了旧文档？",
+      "date": "2026-12-17",
+      "grade": "A",
+      "topic": "knowledge-data"
     }
   ]
 }

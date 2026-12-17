@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-17-agent-object-event-ordering",
+  "date": "2026-12-17",
+  "title": "更新和删除通知乱序到达，为什么搜索索引又出现了旧文档？",
+  "grade": "A",
+  "topic": "knowledge-data",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 83,
+    "impact": 22,
+    "evidence": 20,
+    "mechanism": 20,
+    "applicability": 12,
+    "tradeoffs": 7,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "AWS｜S3 Event message structure",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html"
+    },
+    {
+      "title": "AWS｜Event notification types and destinations",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html"
+    }
+  ],
+  "article_text": "# 更新和删除通知乱序到达，为什么搜索索引又出现了旧文档？\n\n## 工程问题\n\n团队把产品手册放在对象存储，Agent 从索引找内容。管理员删除一份旧手册，索引消费到删除通知，把相关片段移除。随后，晚到的旧上传通知触发解析，旧片段重新出现在搜索里。通知都是真的，重试也没有恶意；系统只是把收到的顺序当成了发生顺序。\n\n## 证据与机制｜按对象判断新旧\n\n[AWS 的 S3 通知说明](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html)说明通知按至少一次设计，可能乱序。[事件结构文档](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html)说明如何比较同一个对象键的十六进制 sequencer；长度不同先给短值左补零，再按字典顺序比较。它不是不同对象之间的全局顺序。也不能因为接收时间更新，就覆盖已经消费的较新状态。\n\n## 最小设计｜索引更新不能晚于状态检查失去约束\n\n对桶和对象键维护已接受的最高顺序，包括删除标记。若先做慢解析，提交可见结果时还要重新比较：从开始到结束可能已经有删除或新版本被接受。让索引写入携带该版本，或先建版本化片段再原子切换有效指针；查询仅允许指针指向的版本。如果整条链路无法一起提交，读取时过滤已失效片段并安排对账。不要把一条删除标记立即物理抹掉，否则晚到事件可能失去参照；保留窗口需覆盖可预期延迟和回放，并通过源对象对账处理窗口外事件。\n\n对象通知只能帮助排序，不能代表内容当前可访问，也不解决跨对象目录的一致快照。对权限变化需要另有权限验证；对象更名有两个键，若业务要求成对更新，要用独立的目录版本，而不是拼两个 sequencer 计算先后。\n\n## 验收\n\n先收到删除，再投递旧的写入；然后另测旧解析开始、新版本生效、旧解析最后结束；最后重放同一个事件。分别验证当前索引状态、用户可检索的版本和诊断记录。对缺少顺序字段的事件，用当前源状态对账，不猜精确先后。这个设计适用于维护对象投影，不是把所有事件总线变成严格顺序系统；是 AWS 公开语义加假设性工程方案，没有生产成效声明。"
+}
