@@ -35,6 +35,34 @@
         "note": "出版社页面与 HBS 上的作者论文全文可读。"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-034",
+      "added_date": "2026-12-17",
+      "title": "Generative AI at Work",
+      "author": [
+        "Erik Brynjolfsson",
+        "Danielle Li",
+        "Lindsey Raymond"
+      ],
+      "publication": "The Quarterly Journal of Economics 140(2), 889–942",
+      "institution": "Stanford University、MIT 和 NBER 等（作者机构）",
+      "source_type": "research_paper",
+      "source_url": "https://doi.org/10.1093/qje/qjae044",
+      "original_publish_date": "2025-02-04",
+      "estimated_reading_time": "约 35–45 分钟（精读估计）",
+      "topic": "客服生产率与新手学习",
+      "themes": [
+        "Workplace AI",
+        "Customer Support",
+        "Skill Heterogeneity",
+        "Productivity"
+      ],
+      "access": {
+        "type": "free",
+        "note": "出版社正式论文可读；NBER 旧版也公开，但样本和主估计不同。"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
