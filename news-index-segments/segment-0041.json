@@ -87,6 +87,20 @@
       ],
       "deck": "富士通的 OneERP+ 内部项目报告约一半的新开发时间降幅。对外承诺前，得另算需求签认、数据例外、人工复核和上线后的返工。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-18-A1",
+      "date": "2026-12-18",
+      "grade": "B",
+      "title": "销售 Agent 少切一个窗口，CRM 里的承诺就更可靠吗？",
+      "themes": [
+        "Enterprise AI",
+        "CRM",
+        "Workflow",
+        "Human Review"
+      ],
+      "deck": "Salesforce 将商机数据和销售流程带进 Gemini。企业采购时，应该用真实跟进记录检验：省下的切换时间，是否被核对承诺和修正记录吃掉。",
+      "body_format": "article_text"
     }
   ]
 }
