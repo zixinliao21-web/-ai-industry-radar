@@ -127,6 +127,13 @@
       "date": "2026-12-17",
       "grade": "A",
       "topic": "knowledge-data"
+    },
+    {
+      "id": "2026-12-18-agent-claim-empty-is-not-drained",
+      "title": "执行器领不到任务，为什么不能说队列已经清空？",
+      "date": "2026-12-18",
+      "grade": "A",
+      "topic": "infrastructure"
     }
   ]
 }
