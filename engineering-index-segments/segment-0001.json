@@ -134,6 +134,13 @@
       "date": "2026-12-18",
       "grade": "A",
       "topic": "infrastructure"
+    },
+    {
+      "id": "2026-12-19-agent-listen-rescan-after-reconnect",
+      "title": "Agent 重启以后没收到通知，为什么仍要查一遍待办？",
+      "date": "2026-12-19",
+      "grade": "A",
+      "topic": "infrastructure"
     }
   ]
 }
