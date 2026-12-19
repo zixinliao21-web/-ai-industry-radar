@@ -101,6 +101,20 @@
       ],
       "deck": "Salesforce 将商机数据和销售流程带进 Gemini。企业采购时，应该用真实跟进记录检验：省下的切换时间，是否被核对承诺和修正记录吃掉。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-19-A1",
+      "date": "2026-12-19",
+      "grade": "B",
+      "title": "咖啡机客服接入实时视频，企业该为少接电话还是为装好机器付钱？",
+      "themes": [
+        "Enterprise AI",
+        "Customer Support",
+        "Multimodal AI",
+        "Delivery Economics"
+      ],
+      "deck": "SharkNinja 把实时视频引导接进咖啡机的开箱流程。试点关注使用和回访，但真正的采购依据应是安装完成、重复求助和总售后成本。",
+      "body_format": "article_text"
     }
   ]
 }
