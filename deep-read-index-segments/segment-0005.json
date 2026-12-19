@@ -63,6 +63,42 @@
         "note": "出版社正式论文可读；NBER 旧版也公开，但样本和主估计不同。"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-035",
+      "added_date": "2026-12-19",
+      "title": "The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork",
+      "author": [
+        "Fabrizio Dell’Acqua",
+        "Charles Ayoubi",
+        "Hila Lifshitz",
+        "Raffaella Sadun",
+        "Ethan Mollick",
+        "Lilach Mollick",
+        "Yi Han",
+        "Jeff Goldman",
+        "Hari Nair",
+        "Stew Taub",
+        "Karim R. Lakhani"
+      ],
+      "publication": "Organization Science 37(4), 1217–1242",
+      "institution": "Harvard Business School、P&G 等（作者机构）",
+      "source_type": "research_paper",
+      "source_url": "https://doi.org/10.1287/orsc.2025.20702",
+      "original_publish_date": "2026-06-12",
+      "estimated_reading_time": "约 35–45 分钟（精读估计）",
+      "topic": "产品创新中的团队分工与 AI 辅助",
+      "themes": [
+        "Product Innovation",
+        "Team Design",
+        "Human–AI Collaboration",
+        "Field Experiment"
+      ],
+      "access": {
+        "type": "free",
+        "note": "出版社正文可读；本文引用正式发表版，早期工作稿的样本表述不同。"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
