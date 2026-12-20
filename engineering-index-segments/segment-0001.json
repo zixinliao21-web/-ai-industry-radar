@@ -141,6 +141,13 @@
       "date": "2026-12-19",
       "grade": "A",
       "topic": "infrastructure"
+    },
+    {
+      "id": "2026-12-20-agent-batch-span-links",
+      "title": "一批任务来自三个请求，为什么追踪图里只看得见第一个？",
+      "date": "2026-12-20",
+      "grade": "A",
+      "topic": "evaluation-reliability"
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-20-agent-batch-span-links",
+  "date": "2026-12-20",
+  "title": "一批任务来自三个请求，为什么追踪图里只看得见第一个？",
+  "grade": "A",
+  "topic": "evaluation-reliability",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 81,
+    "impact": 21,
+    "evidence": 20,
+    "mechanism": 20,
+    "applicability": 12,
+    "tradeoffs": 6,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "OpenTelemetry｜Traces Data Model",
+      "url": "https://opentelemetry.io/docs/specs/otel/trace/data-model/"
+    },
+    {
+      "title": "OpenTelemetry｜Semantic conventions for messaging spans",
+      "url": "https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/"
+    },
+    {
+      "title": "OpenTelemetry｜Tracing API",
+      "url": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+    }
+  ],
+  "article_text": "# 一批任务来自三个请求，为什么追踪图里只看得见第一个？\n\n## 工程问题｜排查一张失败的报价，却看到了另一个人的请求\n\n假设三个独立请求分别提交报价草稿，同一个后台执行器为节约查库开销把它们合成一批。工程师打开批次 Trace，看见它挂在第一条请求下面，于是把超时归因给第一条请求。实际上第三条任务在等一份不齐的规格数据，两条早到的任务已经结束。若批次只有一个总状态和一个父节点，这类误归因很难从界面察觉。\n\n## 证据｜单一父节点与多个输入是两种关系\n\n[OpenTelemetry 的 Trace 数据模型](https://opentelemetry.io/docs/specs/otel/trace/data-model/)规定一个 Span（一次有起止边界的操作记录）至多有一个父 Span，子节点与父节点属于同一条 Trace。Link 则能引用多个 SpanContext，也可以指向其他 Trace。跨 Trace 的链接保留关联，不会把这些 Trace 合并为一条。规范明确以批处理为例：处理 Span 可以链接到批次内各条消息的来源。\n\n[消息追踪语义约定](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/)进一步区分发送、接收和处理，并描述批量发送时如何保留单条消息的创建上下文。部分约定仍处于开发状态，字段名和 SDK 支持要按实际采用的版本核对。这里用的是可表达的关系，不假设现有客户端和追踪界面已经把它展示出来。\n\n## 设计｜追踪记录讲关系，业务表讲归属\n\n1. 每条消息携带自身可信的追踪上下文和业务任务键，不从批次第一条复制。消费端可在自己本来的执行上下文建批次 Span，并链接到实际接入的各条有效消息。没有可用上下文的消息标成缺失，不给它造一个来源。\n2. 将批次开销与单条结果分开。记录独立的处理、重试和结果记录；查一笔草稿时从持久任务键找出它的尝试和提交结果。仅导出批次的 Trace 时，不能用批次 HTTP 成功代表每条提交成功。Link 也不是认证、授权或业务凭证。\n3. 选择适当粒度。[Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/)说明，在能拿到来源上下文时优先在创建 Span 时附上链接，头部采样可以考虑当时已有的信息，但这不意味着所有源 Trace 也会被采样。批量很大时核对 SDK 与后端上限，设定可控的分批或链接上限、记缺失和丢弃数量。如果每条都必须追溯，业务账必须单独保留，而不是强制遥测永远全量。\n\n## 验证｜让第三条失败，让第二条缺少 Trace\n\n用三条合成消息构成一个小批次：第一条与第二条完成，第三条有可重试失败；随后重复一次，让第二条缺少传播上下文。先看导出的原始 Span：有可用上下文的消息都应正确链接，无上下文的不偷用第一条。再查业务表：能按任务找出第三条的失败和第二次尝试，即使相关源 Span 被采样丢弃。最后确认值班使用的界面能沿链接跳转，或至少支持从任务键查回来；只验证开发环境画出漂亮树形图还不够。\n\n## 取舍与边界\n\n如果每条工作都有单一来源、不合批，继续用父子关系往往最清楚。如果合批是运行优化，就不要改变原任务的责任归属来适配可视化。复杂链接有成本，可从最常出错的一段开始。不要将客户明细、提示词或外部凭据塞进遥测；业务状态、保留期限与访问控制各自管理。上述机制来自规范，示例是拟议的验收条件，未声称某个生产后端已经过实测。\n"
+}
