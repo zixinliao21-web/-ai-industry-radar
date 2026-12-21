@@ -15,6 +15,20 @@
       ],
       "deck": "华纳兄弟探索的采购异常 Agent 已处理 563 张发票。建议获批、解除付款阻塞和供应商收到款，是三种不同的结果。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-21-A1",
+      "date": "2026-12-21",
+      "grade": "A",
+      "title": "一个月合并 4.6 万个 PR，软件工厂该按什么算账？",
+      "themes": [
+        "Enterprise AI",
+        "Software Delivery",
+        "Agent Orchestration",
+        "Delivery Economics"
+      ],
+      "deck": "Databricks 披露其软件工厂一个月合并 4.6 万个 PR。吞吐是真实值得追问的信号，但采购验收不能把微小改动、完整迁移和上线后效果算成同一种产出。",
+      "body_format": "article_text"
     }
   ]
 }
