@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-21-agent-job-failure-classification",
+  "date": "2026-12-21",
+  "title": "同一批任务一直重试，为什么要先分清是节点中断还是输入根本做不了？",
+  "grade": "A",
+  "topic": "infrastructure",
+  "evidence_maturity": "EXPERIMENTAL",
+  "quality_score": {
+    "total": 80,
+    "impact": 19,
+    "evidence": 20,
+    "mechanism": 20,
+    "applicability": 13,
+    "tradeoffs": 6,
+    "novelty": 2
+  },
+  "sources": [
+    {
+      "title": "Kubernetes｜Handling retriable and non-retriable pod failures with Pod failure policy",
+      "url": "https://kubernetes.io/docs/tasks/job/pod-failure-policy/"
+    },
+    {
+      "title": "Kubernetes｜Jobs",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+    }
+  ],
+  "article_text": "# 同一批任务一直重试，为什么要先分清是节点中断还是输入根本做不了？\n\n## 工程问题｜两个任务都失败，只有一个值得再跑\n\n假设夜间批次给一批订单生成只读对账草稿。一项在节点维护中被打断；另一项收到尚不支持的输入版本。两项都被计为 Worker 失败，但安排第二项重跑十次也不会改变输入版本。如果系统只留「失败次数」，节点事件可能耗光本来可救回的任务预算，确定性错误反而让人等到最后一次退避结束才看见。\n\n## 证据｜运行器可以区分失败，但不会自动理解业务\n\n[Kubernetes 的 Pod failure policy 示例](https://kubernetes.io/docs/tasks/job/pod-failure-policy/)把两类运行事实分开。容器以指定退出码失败时，示例规则使用 `FailJob`，不用等待同一错误耗尽退避次数；对带有 `DisruptionTarget` 的失败 Pod，可用 `Ignore` 避免增加退避失败计数，Job 控制器会按规则补 Pod，而不是把失败当成功。[Job 文档](https://kubernetes.io/docs/concepts/workloads/controllers/job/)说明，面向整个 Job 的 `activeDeadlineSeconds` 仍限制运行时间，优先于退避限制；配置该失败策略还要求 Pod 模板使用 `restartPolicy: Never`。发现 Job 的失败目标条件与所有 Pod 停止后的终态不是同一个时间点。\n\n证据到此为止：这是运行器对容器退出和 Pod 条件的文档行为。它不验证 LLM 的判断，也不能证明应用在消失前有没有向外部系统提交结果。本文没有执行线上实验。\n\n## 机制｜分类依据要写在任务边界，不写在补救提示词里\n\n在批次创建前先定义三个出口。可确认的运行中断允许在时间上限内替换执行尝试；有可复现证据的永久拒绝进入人工修正，不再对同一版本盲跑；如果不知道前一次是否已经写入，则先读取权威回执，不把它直接归到「可重试」。稳定的校验器可以用明确退出码表达不受支持的输入，普通程序崩溃或模型自述「不可修复」不应被同一规则包进去。\n\n业务任务持有原输入版本、截止时间和输出标识；每次尝试单独记录运行器状态、分类规则和基础设施证据。选择重试时继续使用同一业务标识，避免把换运行容器等同于新任务；如果输出对象不能保证无重复创建，就先人工处理未知结果。没有持久化回执时，不准从 Job 终态倒推出外部效果。\n\n## 失败模式与取舍｜早停越果断，分类越要可信\n\n一个 Job 可能同时处理多条记录。整批 `FailJob` 适合共同的不可运行条件，比如整套输入版本未部署；某一行业务字段缺失，不一定值得终止另外九十九行。小系统可以直接将业务拒绝落在每条任务，不必为分类再部署一套控制面。也不能用 `Ignore` 吞掉所有重启：时间上限照样可能到达，应留下可观测的中断次数和最终原因，防止高频基础设施波动消失在失败率里。\n\n## 验证｜对比同一个批次里的三种信号\n\n在隔离副本用模拟草稿分别注入可确认的运行中断、确定输入不兼容和输出已写但回执丢失。记录第一条证据何时出现、是否消耗重试额度、终态和收尾延迟、输出是否只有一份，以及同批其他任务是否被误停。然后让中断持续到截止时间，确认任务不会无限补跑。没有可复现的分类证据时先收窄自动重试范围；能稳定区分再扩展。这套验收不依赖 Kubernetes，但换用别的运行器必须重新核对实际的计数和终止语义。\n"
+}

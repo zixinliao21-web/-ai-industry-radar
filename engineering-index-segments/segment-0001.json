@@ -148,6 +148,13 @@
       "date": "2026-12-20",
       "grade": "A",
       "topic": "evaluation-reliability"
+    },
+    {
+      "id": "2026-12-21-agent-job-failure-classification",
+      "title": "同一批任务一直重试，为什么要先分清是节点中断还是输入根本做不了？",
+      "date": "2026-12-21",
+      "grade": "A",
+      "topic": "infrastructure"
     }
   ]
 }
