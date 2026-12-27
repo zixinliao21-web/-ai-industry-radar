@@ -29,6 +29,20 @@
       ],
       "deck": "Databricks 披露其软件工厂一个月合并 4.6 万个 PR。吞吐是真实值得追问的信号，但采购验收不能把微小改动、完整迁移和上线后效果算成同一种产出。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-22-A1",
+      "date": "2026-12-22",
+      "grade": "A",
+      "title": "AI 占新增和增购软件签约额七成，为什么还不能按七成收入来算？",
+      "themes": [
+        "Enterprise AI",
+        "Bookings",
+        "Incumbent Automation",
+        "Delivery Economics"
+      ],
+      "deck": "Automation Anywhere 披露 AI 在第三财季新增与增购软件签约额中占比超过七成。真正值得跟踪的是存量自动化客户的扩购如何兑现为可续约的业务结果。",
+      "body_format": "article_text"
     }
   ]
 }
