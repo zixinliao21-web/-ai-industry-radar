@@ -99,6 +99,39 @@
         "note": "出版社正文可读；本文引用正式发表版，早期工作稿的样本表述不同。"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-036",
+      "added_date": "2026-12-29",
+      "title": "Putting AI to the test: Evidence from a large-scale RCT in rural China",
+      "author": [
+        "Yue Ma",
+        "Tianli Feng",
+        "Robert Fairlie",
+        "Chengfang Liu",
+        "Prashant Loyalka",
+        "Scott Rozelle",
+        "Xinwu Zhang"
+      ],
+      "publication": "Economics of Education Review 115, 102850（2026年12月刊）",
+      "institution": "Stanford University、UCLA、Peking University 等（作者机构）",
+      "source_type": "research_paper",
+      "source_url": "https://doi.org/10.1016/j.econedurev.2026.102850",
+      "original_publish_date": "2026-10-17",
+      "estimated_reading_time": "约 35–45 分钟（原文精读估计）",
+      "topic": "个性化 AI 的真实学习收益与参与约束",
+      "themes": [
+        "Education AI",
+        "Product Design",
+        "Randomized Controlled Trial",
+        "Engagement",
+        "Personalization"
+      ],
+      "access": {
+        "type": "free",
+        "note": "出版社索引及作者机构摘要可读；数值和方法精读依据公开的 CESifo Working Paper 12837 2026年9月版本，正式版全文本轮未能直接展开。"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
