@@ -162,6 +162,13 @@
       "date": "2026-12-28",
       "grade": "A",
       "topic": "memory-context"
+    },
+    {
+      "id": "2026-12-29-agent-mobile-direct-action",
+      "title": "手机 Agent 点一下按钮，为什么要生成 35 个 token？",
+      "date": "2026-12-29",
+      "grade": "A",
+      "topic": "architecture"
     }
   ]
 }
