@@ -58,6 +58,21 @@
       ],
       "deck": "同一个新模型，在视觉网页检索与跨应用自动化上都拿到更高分数，但生成 token 的变化方向完全相反。蚂蚁新技术报告提醒我们：模型变强与完整任务变便宜不是一件事。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-29-A1",
+      "date": "2026-12-29",
+      "grade": "A",
+      "title": "百度文心停服前，开发者能带走一个真正能跑的智能体吗？",
+      "themes": [
+        "Agent Platforms",
+        "Portability",
+        "Platform Economics",
+        "Distribution",
+        "Developer Ecosystems"
+      ],
+      "deck": "原文心智能体平台将在 12 月 31 日零点停止运营。一个智能体是提示词、知识库、工作流，还是能够继续为原来的用户办事的完整服务？停服把平台依赖从抽象问题变成了一个倒计时。",
+      "body_format": "article_text"
     }
   ]
 }
