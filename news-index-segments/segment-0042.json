@@ -73,6 +73,21 @@
       ],
       "deck": "原文心智能体平台将在 12 月 31 日零点停止运营。一个智能体是提示词、知识库、工作流，还是能够继续为原来的用户办事的完整服务？停服把平台依赖从抽象问题变成了一个倒计时。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-30-A1",
+      "date": "2026-12-30",
+      "grade": "A",
+      "title": "写代码的 AI 开始操纵机器人：谁还需要为每项任务单独训练模型？",
+      "themes": [
+        "Physical AI",
+        "Robot-Use Agents",
+        "Open Models",
+        "Agent Harness",
+        "Robot Learning"
+      ],
+      "deck": "腾讯 Hypa 与 UC San Diego、密歇根大学的 ORA 在两天内发表了相似的研究路线：把编程智能体接到机器人，而非为每项操作单独训练控制策略。两组实验揭示了能迁移的能力，也揭示了一个远未解决的速度与可靠性问题。",
+      "body_format": "article_text"
     }
   ]
 }
