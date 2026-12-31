@@ -88,6 +88,21 @@
       ],
       "deck": "腾讯 Hypa 与 UC San Diego、密歇根大学的 ORA 在两天内发表了相似的研究路线：把编程智能体接到机器人，而非为每项操作单独训练控制策略。两组实验揭示了能迁移的能力，也揭示了一个远未解决的速度与可靠性问题。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2026-12-31-A1",
+      "date": "2026-12-31",
+      "grade": "A",
+      "title": "上海要建 Token 工厂：AI 产业的稀缺资源正在变什么？",
+      "themes": [
+        "AI Infrastructure",
+        "Inference Economics",
+        "Industrial Policy",
+        "Agent Ecosystems",
+        "Startup Economics"
+      ],
+      "deck": "上海新一轮人工智能行动把推理服务、智能体运行框架与一人公司放进同一份产业规划。对照两年前的政策与英国的数据中心建设，可以看出供给侧竞争正在从买算力延伸至任务执行的基础设施。",
+      "body_format": "article_text"
     }
   ]
 }
