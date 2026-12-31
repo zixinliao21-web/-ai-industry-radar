@@ -176,6 +176,13 @@
       "date": "2026-12-30",
       "grade": "A",
       "topic": "evaluation-reliability"
+    },
+    {
+      "id": "2026-12-31-agent-interrupted-call-evidence",
+      "title": "按下停止，Agent 为什么又执行了一遍？",
+      "date": "2026-12-31",
+      "grade": "A",
+      "topic": "evaluation-reliability"
     }
   ]
 }
