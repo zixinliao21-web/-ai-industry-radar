@@ -132,6 +132,49 @@
         "note": "出版社索引及作者机构摘要可读；数值和方法精读依据公开的 CESifo Working Paper 12837 2026年9月版本，正式版全文本轮未能直接展开。"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2026-037",
+      "added_date": "2026-12-31",
+      "title": "AutoResearchBench: Benchmarking AI Agents on Complex Scientific Literature Discovery",
+      "author": [
+        "Lei Xiong",
+        "Kun Luo",
+        "Ziyi Xia",
+        "Wenbo Zhang",
+        "Jin-Ge Yao",
+        "Zheng Liu",
+        "Jingying Shao",
+        "Jianlyu Chen",
+        "Hongjin Qian",
+        "Xi Yang",
+        "Qian Yu",
+        "Hao Li",
+        "Chen Yue",
+        "Xiaan Du",
+        "Yuyang Wang",
+        "Yesheng Liu",
+        "Haiyu Xu",
+        "Zhicheng Dou"
+      ],
+      "publication": "arXiv:2604.25256v2（2026年12月22日修订版）",
+      "institution": "AutoResearchBench Team（中国人民大学等作者机构）",
+      "source_type": "research_paper",
+      "source_url": "https://arxiv.org/abs/2604.25256",
+      "original_publish_date": "2026-04-28",
+      "estimated_reading_time": "约 35–45 分钟（原文及附录精读估计）",
+      "topic": "科研检索与证据判断",
+      "themes": [
+        "Scientific Research",
+        "Information Retrieval",
+        "AI Agents",
+        "Evaluation"
+      ],
+      "access": {
+        "type": "free",
+        "note": "arXiv 公开预印本；本次精读依据 2026-12-22 v2 完整正文及附录。另有开放基准与代码。"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
