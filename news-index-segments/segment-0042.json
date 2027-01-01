@@ -103,6 +103,21 @@
       ],
       "deck": "上海新一轮人工智能行动把推理服务、智能体运行框架与一人公司放进同一份产业规划。对照两年前的政策与英国的数据中心建设，可以看出供给侧竞争正在从买算力延伸至任务执行的基础设施。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2027-01-01-A1",
+      "date": "2027-01-01",
+      "grade": "A",
+      "title": "Kimi 推出科研套件，真正稀缺的科学知识却藏在失败实验里",
+      "themes": [
+        "AI for Science",
+        "Open-weight Models",
+        "Domain Data",
+        "Scientific Workflows",
+        "AI Business Models"
+      ],
+      "deck": "12 月 30 日月之暗面推出生命科学插件。两个使用 Kimi 开放权重的科研团队却分别走向内部实验数据和专业工作环境。这或许揭示了一个比插件上线更重要的市场分工：谁能够让 AI 从真实实验中持续学习？",
+      "body_format": "article_text"
     }
   ]
 }
