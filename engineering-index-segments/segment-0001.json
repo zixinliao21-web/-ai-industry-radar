@@ -183,6 +183,13 @@
       "date": "2026-12-31",
       "grade": "A",
       "topic": "evaluation-reliability"
+    },
+    {
+      "id": "2027-01-01-agent-routing-candidate-capacity",
+      "title": "AWS 有 1,289 个子 Agent，为什么只让模型看其中 50 个？",
+      "date": "2027-01-01",
+      "grade": "A",
+      "topic": "architecture"
     }
   ]
 }
