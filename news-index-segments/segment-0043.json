@@ -16,6 +16,22 @@
       ],
       "deck": "中国人工智能法草案第27条拟明确智能体民事意思表示的归属；第47条及第50条则分别涉及提供者与共同参与者的义务。相比模型是否够聪明，自动化交易更难解决的是怎样让双方都知道什么能信、什么能撤回。",
       "body_format": "article_text"
+    },
+    {
+      "id": "2027-01-02-A2",
+      "date": "2027-01-02",
+      "grade": "A",
+      "title": "关闭了训练和分析，代码为什么仍会离开电脑？",
+      "themes": [
+        "AI Privacy",
+        "Desktop Agents",
+        "Telemetry",
+        "Local Code",
+        "Data Governance",
+        "Enterprise AI"
+      ],
+      "deck": "OpenAI 桌面端的 Git diff 分析路径绕过了用户退出设置；Anthropic 则把聊天标题等信息误发给反欺诈供应商。两起机制不同的事件共同说明：隐私开关必须在每条数据路径上真正生效。",
+      "body_format": "article_text"
     }
   ]
 }
