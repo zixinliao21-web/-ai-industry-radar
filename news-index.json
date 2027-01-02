@@ -1,8 +1,8 @@
 {
   "schema_version": "3.0",
   "storage": "segmented_index",
-  "updated_at": "2027-01-01T02:09:14.796Z",
-  "item_count": 336,
+  "updated_at": "2027-01-02T02:11:33.955Z",
+  "item_count": 337,
   "segment_size": 8,
   "segments": [
     {
@@ -256,6 +256,12 @@
       "path": "news-index-segments/segment-0042.json",
       "count": 8,
       "sealed": true
+    },
+    {
+      "id": "0043",
+      "path": "news-index-segments/segment-0043.json",
+      "count": 1,
+      "sealed": false
     }
   ]
 }

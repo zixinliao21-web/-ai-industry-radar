@@ -1,0 +1,21 @@
+{
+  "schema_version": "3.0",
+  "segment": "0043",
+  "items": [
+    {
+      "id": "2027-01-02-A1",
+      "date": "2027-01-02",
+      "grade": "A",
+      "title": "AI 替你确认了一笔订单，算不算你自己的意思？",
+      "themes": [
+        "Agent Commerce",
+        "AI Regulation",
+        "Contracting",
+        "Identity and Authorization",
+        "Risk Allocation"
+      ],
+      "deck": "中国人工智能法草案第27条拟明确智能体民事意思表示的归属；第47条及第50条则分别涉及提供者与共同参与者的义务。相比模型是否够聪明，自动化交易更难解决的是怎样让双方都知道什么能信、什么能撤回。",
+      "body_format": "article_text"
+    }
+  ]
+}
