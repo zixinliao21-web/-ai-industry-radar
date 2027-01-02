@@ -197,6 +197,13 @@
       "date": "2027-01-02",
       "grade": "A",
       "topic": "infrastructure"
+    },
+    {
+      "id": "2027-01-02-agent-deconfounded-failure-memory",
+      "title": "Agent 做错一次实验，为什么不该立刻删掉这个想法？DEC-MEM 给失败记忆加上归因",
+      "date": "2027-01-02",
+      "grade": "A",
+      "topic": "memory-context"
     }
   ]
 }
