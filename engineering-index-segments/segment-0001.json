@@ -190,6 +190,13 @@
       "date": "2027-01-01",
       "grade": "A",
       "topic": "architecture"
+    },
+    {
+      "id": "2027-01-02-agent-tool-pause-kv-cache",
+      "title": "Agent 跑测试时，GPU 该给它留着显存吗？",
+      "date": "2027-01-02",
+      "grade": "A",
+      "topic": "infrastructure"
     }
   ]
 }
