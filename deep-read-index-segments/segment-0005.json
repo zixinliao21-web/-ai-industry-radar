@@ -175,6 +175,35 @@
         "note": "arXiv 公开预印本；本次精读依据 2026-12-22 v2 完整正文及附录。另有开放基准与代码。"
       },
       "content_status": "published_verbatim"
+    },
+    {
+      "id": "DR-2027-038",
+      "added_date": "2027-01-02",
+      "title": "Doubt Where Doubt Is Due: Metacognitive AI and the Use of Peer Information in Collective Decisions",
+      "author": [
+        "Xiang Cheng",
+        "Eaman Jahani",
+        "Siva Viswanathan"
+      ],
+      "publication": "arXiv:2612.49032v1（2026年12月30日）",
+      "institution": "University of Maryland Robert H. Smith School of Business、MIT Initiative on the Digital Economy",
+      "source_type": "research_paper",
+      "source_url": "https://arxiv.org/abs/2612.49032",
+      "original_publish_date": "2026-12-30",
+      "estimated_reading_time": "约 30–40 分钟（原文及附录精读估计）",
+      "topic": "个人判断、集体决策与反思型 AI",
+      "themes": [
+        "Metacognition",
+        "Human–AI Collaboration",
+        "Collective Decisions",
+        "Randomized Experiment",
+        "Cognitive Bias"
+      ],
+      "access": {
+        "type": "free",
+        "note": "arXiv 公开预印本；精读依据 2026-12-30 v1 正文、PDF 实验材料及附录，尚非正式同行评审结论。"
+      },
+      "content_status": "published_verbatim"
     }
   ]
 }
